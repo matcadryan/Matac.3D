@@ -418,9 +418,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);position:relative;
   background:rgba(10,16,11,.98);border-left:1px solid var(--line2);border-top:1px solid var(--line2);
 }
 .nicho-drop.open .nicho-balao{display:block;animation:balaoEntra .16s ease}
-@media(hover:hover) and (min-width:861px){
-  .nicho-drop:hover:not(.closed) .nicho-balao{display:block;animation:balaoEntra .16s ease}
-}
+.nicho-balao{pointer-events:auto}
+.nicho-balao a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.nicho-drop-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .balao-titulo{
   font-family:var(--font-d);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--green);padding:6px 12px 8px;
@@ -449,6 +449,7 @@ nav.main .nicho-balao a:hover,.nicho-balao a:hover{background:var(--green-soft)}
   nav.main .nicho-balao{
     position:static;width:auto;margin:2px 0 10px;box-shadow:none;transform:none;
     display:none;opacity:1;visibility:visible;pointer-events:auto;
+    max-height:none;overflow:visible;
   }
   nav.main .nicho-balao::before,nav.main .nicho-balao::after{display:none}
   nav.main .nicho-drop.open .nicho-balao{display:block}
@@ -758,7 +759,8 @@ html.sem-popup body{overflow:auto}
       menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     });
     nav.addEventListener("click", function(e){
-      if(e.target.closest("a")) fecharMenu();
+      var linkNav = e.target.closest("a");
+      if(linkNav && linkNav.getAttribute("href") && linkNav.getAttribute("href").charAt(0) === "#") fecharMenu();
     });
     document.addEventListener("click", function(e){
       if(nav.classList.contains("open") && !e.target.closest("header")) fecharMenu();
@@ -789,39 +791,58 @@ html.sem-popup body{overflow:auto}
 (function(){
   "use strict";
   var drops = document.querySelectorAll(".nicho-drop");
+  function hoverOk(){
+    return window.matchMedia("(hover:hover) and (pointer:fine) and (min-width:861px)").matches;
+  }
   function fechar(drop){
+    if(drop._fecharTimer){ clearTimeout(drop._fecharTimer); drop._fecharTimer = null; }
     drop.classList.remove("open");
+    drop.classList.remove("pinned");
     var btn = drop.querySelector("button");
     if(btn) btn.setAttribute("aria-expanded","false");
+  }
+  function abrir(drop, fixar){
+    if(drop._fecharTimer){ clearTimeout(drop._fecharTimer); drop._fecharTimer = null; }
+    drop.classList.remove("closed");
+    drop.classList.add("open");
+    if(fixar) drop.classList.add("pinned");
+    var btn = drop.querySelector("button");
+    if(btn) btn.setAttribute("aria-expanded","true");
   }
   drops.forEach(function(drop){
     var btn = drop.querySelector("button");
     if(!btn) return;
     btn.addEventListener("click", function(e){
       e.stopPropagation();
-      var aberto = drop.classList.contains("open");
-      drops.forEach(fechar);
-      if(aberto){
+      if(!drop.classList.contains("open")){
+        drops.forEach(function(d){ if(d !== drop) fechar(d); });
+        abrir(drop, true);
+      } else if(drop.classList.contains("pinned")){
+        fechar(drop);
         drop.classList.add("closed");
         btn.blur();
       } else {
-        drop.classList.remove("closed");
-        drop.classList.add("open");
-        btn.setAttribute("aria-expanded","true");
+        /* Aberto so pelo passar do mouse: clicar fixa aberto, nao fecha. */
+        abrir(drop, true);
       }
     });
     drop.addEventListener("mouseenter", function(){
-      if(window.matchMedia("(hover:hover) and (min-width:861px)").matches && !drop.classList.contains("closed")){
-        drop.classList.add("open");
-        btn.setAttribute("aria-expanded","true");
-      }
+      if(hoverOk()) abrir(drop, false);
     });
     drop.addEventListener("mouseleave", function(){
       drop.classList.remove("closed");
-      fechar(drop);
+      if(!hoverOk() || drop.classList.contains("pinned")) return;
+      if(drop._fecharTimer) clearTimeout(drop._fecharTimer);
+      drop._fecharTimer = setTimeout(function(){ fechar(drop); }, 300);
+    });
+    /* Toque/clique dentro do balao cancela qualquer fechamento pendente. */
+    drop.addEventListener("pointerdown", function(){
+      if(drop._fecharTimer){ clearTimeout(drop._fecharTimer); drop._fecharTimer = null; }
     });
     drop.addEventListener("focusout", function(e){
-      if(!drop.contains(e.relatedTarget)) fechar(drop);
+      /* No toque, relatedTarget vem nulo (o link nao recebe foco). Fechar aqui
+         fazia o balao sumir entre o toque e o clique, e o nicho nunca abria. */
+      if(e.relatedTarget && !drop.contains(e.relatedTarget)) fechar(drop);
     });
     drop.addEventListener("keydown", function(e){
       if(e.key === "Escape"){ fechar(drop); drop.classList.add("closed"); btn.focus(); }
