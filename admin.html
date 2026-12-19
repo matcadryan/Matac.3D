@@ -624,7 +624,7 @@ html.sem-popup body{overflow:auto}
         <h1>Painel <span>MATAC.3D</span></h1>
         <p class="adm-sub">Oficina em preparação · Laranjeiras do Sul - PR</p>
       </div>
-      <a class="btn btn-ghost" href="../index.html">Ver o site</a>
+      <a class="btn btn-ghost" href="index.html">Ver o site</a>
     </div>
     <div class="adm-layers" aria-hidden="true"></div>
 
@@ -796,15 +796,15 @@ html.sem-popup body{overflow:auto}
           <h2>Páginas dos nichos</h2>
           <p class="adm-hint">As 9 frentes da MATAC.3D.</p>
           <div class="adm-links">
-            <a href="paginas/casa-e-organizacao.html">Casa e organização</a>
-            <a href="paginas/gamer-e-tecnologia.html">Gamer e tecnologia</a>
-            <a href="paginas/presentes-personalizados.html">Presentes personalizados</a>
-            <a href="paginas/linha-automotiva.html">Linha automotiva</a>
-            <a href="paginas/mundo-pet.html">Mundo pet</a>
-            <a href="paginas/escritorio-e-trabalho.html">Escritório e trabalho</a>
-            <a href="paginas/decoracao-e-ambientes.html">Decoração e ambientes</a>
-            <a href="paginas/miniaturas-e-colecionaveis.html">Miniaturas e colecionáveis</a>
-            <a href="paginas/sua-ideia-em-3d.html">Sua ideia em 3D</a>
+            <a href="casa-e-organizacao.html">Casa e organização</a>
+            <a href="gamer-e-tecnologia.html">Gamer e tecnologia</a>
+            <a href="presentes-personalizados.html">Presentes personalizados</a>
+            <a href="linha-automotiva.html">Linha automotiva</a>
+            <a href="mundo-pet.html">Mundo pet</a>
+            <a href="escritorio-e-trabalho.html">Escritório e trabalho</a>
+            <a href="decoracao-e-ambientes.html">Decoração e ambientes</a>
+            <a href="miniaturas-e-colecionaveis.html">Miniaturas e colecionáveis</a>
+            <a href="sua-ideia-em-3d.html">Sua ideia em 3D</a>
           </div>
         </div>
       </div>
@@ -1060,43 +1060,17 @@ html.sem-popup body{overflow:auto}
 </script>
 
 <script>
-/* Links locais (admin e nichos): o mesmo arquivo roda na pre-visualizacao
-   (assets/...) e no site publicado (arquivos na raiz). Testa os caminhos
-   possiveis e aponta o link para o primeiro que existir. */
+/* Links locais apontam para a raiz, como no site publicado
+   (index.html, casa-e-organizacao.html, ...). Na pre-visualizacao
+   este arquivo fica em assets/, entao so la os links sao reescritos. */
 (function(){
   "use strict";
-  if(!/^https?:$/.test(window.location.protocol) || !window.fetch) return;
-  if(window.location.pathname.indexOf("/spaces/") !== -1) return; /* pre-visualizacao: caminhos ja certos */
-  function candidatos(href){
-    var base = href.split("/").pop().split("#")[0];
-    var lista = [href, base, "assets/paginas/" + base, "paginas/" + base, "assets/" + base];
-    return lista.filter(function(v, i){ return lista.indexOf(v) === i; });
-  }
-  function existe(url){
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 3000) : null;
-    return fetch(url, {method:"HEAD", cache:"no-cache", signal: ctrl ? ctrl.signal : undefined})
-      .then(function(r){ if(timer) clearTimeout(timer); return r.ok; })
-      .catch(function(){ if(timer) clearTimeout(timer); return false; });
-  }
+  if(window.location.pathname.indexOf("/assets/") === -1) return;
+  var nichos = ["casa-e-organizacao.html", "gamer-e-tecnologia.html", "presentes-personalizados.html", "linha-automotiva.html", "mundo-pet.html", "escritorio-e-trabalho.html", "decoracao-e-ambientes.html", "miniaturas-e-colecionaveis.html", "sua-ideia-em-3d.html"];
   document.querySelectorAll('a[href$=".html"]').forEach(function(a){
     var href = a.getAttribute("href");
-    if(!href || /^(https?:|#|mailto:)/.test(href)) return;
-    var promessa = (function(){
-      var cands = candidatos(href), i = 0;
-      function proximo(){
-        if(i >= cands.length) return Promise.resolve(href);
-        var url = cands[i++];
-        return existe(url).then(function(ok){ return ok ? url : proximo(); });
-      }
-      return proximo();
-    })();
-    promessa.then(function(url){ a.setAttribute("href", url); a.dataset.resolvido = "1"; });
-    a.addEventListener("click", function(e){
-      if(a.dataset.resolvido || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      e.preventDefault();
-      promessa.then(function(url){ window.location.href = url; });
-    });
+    if(href === "index.html") a.setAttribute("href", "../index.html");
+    else if(nichos.indexOf(href) !== -1) a.setAttribute("href", "paginas/" + href);
   });
 })();
 </script>
