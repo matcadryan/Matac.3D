@@ -697,6 +697,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
       <a href="../../#duvidas">Dúvidas</a>
       <a href="https://wa.me/5542999229046?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Gostaria%20de%20transformar%20uma%20ideia%20em%20uma%20pe%C3%A7a%203D.%20Como%20funciona%20o%20processo%20de%20or%C3%A7amento%20e%20produ%C3%A7%C3%A3o%20da%20MATAC.3D%3F" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.instagram.com/matac.3d/" target="_blank" rel="noopener">@matac.3d</a>
+      <a href="admin.html">Admin</a>
     </nav>
   </div>
 </footer>
@@ -811,6 +812,19 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   });
   document.addEventListener("click", function(e){
     drops.forEach(function(drop){ if(!drop.contains(e.target)) fechar(drop); });
+  });
+})();
+</script>
+
+<script>
+/* Link do Admin aponta para a raiz, como no site publicado. Na
+   pre-visualizacao esta pagina fica em assets/paginas/ e o painel em
+   assets/admin.html, entao so la o link e reescrito. */
+(function(){
+  "use strict";
+  if(window.location.pathname.indexOf("/spaces/") === -1) return;
+  document.querySelectorAll('a[href="admin.html"]').forEach(function(a){
+    a.setAttribute("href", "../admin.html");
   });
 })();
 </script>
