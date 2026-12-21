@@ -612,6 +612,49 @@ html.sem-popup body{overflow:auto}
 }
 .adm-toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+/* ---------- depoimentos (prints) ---------- */
+.adm-tab-count{background:var(--green-soft);border:1px solid var(--line2);color:var(--lime);border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:700}
+.adm-tab[aria-selected="true"] .adm-tab-count{background:rgba(3,19,10,.16);border-color:rgba(3,19,10,.35);color:#03130a}
+.depo-drop{
+  display:grid;place-items:center;gap:7px;text-align:center;cursor:pointer;
+  border:1.5px dashed var(--line2);border-radius:var(--radius);padding:34px 20px;
+  background:var(--bg2);color:var(--muted);
+  transition:border-color .15s ease,background .15s ease;
+}
+.depo-drop:hover,.depo-drop.arrastando{border-color:var(--green);background:var(--green-soft)}
+.depo-drop:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.depo-drop svg{color:var(--lime)}
+.depo-drop b{font-family:var(--font-d);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:23px;line-height:1.05;color:var(--text)}
+.depo-drop span{font-size:14px;max-width:46ch}
+.depo-pendentes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+.depo-pendentes:empty{display:none}
+.depo-item{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;min-width:0;align-content:start}
+.depo-item img{width:100%;height:200px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:#fff}
+.depo-item label{font-weight:700;font-size:13.5px;color:var(--muted)}
+.depo-item input{
+  width:100%;min-width:0;font-family:var(--font-b);font-size:16px;color:var(--text);
+  background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:11px 12px;min-height:46px;
+}
+.depo-item input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--green)}
+.depo-grid-adm{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.depo-card-adm{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:10px;min-width:0;align-content:start}
+.depo-card-adm img{width:100%;height:270px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#fff}
+.depo-card-adm .meta{color:var(--muted2);font-size:13.5px}
+.depo-card-adm input{
+  width:100%;min-width:0;font-family:var(--font-b);font-size:16px;font-weight:700;color:var(--text);
+  background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:11px 12px;min-height:46px;
+}
+.depo-card-adm input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--green)}
+.depo-card-adm .foot{display:flex;flex-wrap:wrap;gap:9px}
+.depo-sql{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;
+  color:#b9f6cd;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.depo-detalhes summary{cursor:pointer;font-weight:700;color:var(--lime);padding:8px 0;min-height:40px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
 /* ---------- login admin (Supabase) ---------- */
 #adminView[hidden],#loginView[hidden]{display:none!important}
 .login-wrap{
@@ -733,6 +776,7 @@ html.sem-popup body{overflow:auto}
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Pedidos</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="preco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>Precificação</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Mensagens</button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="depoimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg>Feedback<span class="adm-tab-count" id="admDepoCount" hidden>0</span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Site</button>
     </div>
 
@@ -870,6 +914,48 @@ html.sem-popup body{overflow:auto}
           <button type="button" class="btn btn-green" id="admMsgWhats">Abrir no WhatsApp</button>
           <button type="button" class="btn btn-ghost" id="admMsgCopy">Copiar mensagem</button>
         </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="adm-pane" data-adm-pane="depoimentos" hidden>
+      <div class="adm-card">
+        <h2>Adicionar feedback</h2>
+        <p class="adm-hint">Tire um print da conversa ou da avaliação do cliente e envie aqui. O print entra na área de feedback da página principal do site, do jeito que está — confira antes se não aparece telefone ou outro dado pessoal no print.</p>
+        <label class="depo-drop" id="depoDrop" for="depoFile" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5"/></svg>
+          <b>Enviar print do feedback</b>
+          <span>Toque para escolher da galeria, arraste a imagem para cá ou cole com Ctrl+V. JPG ou PNG, pode escolher vários de uma vez.</span>
+        </label>
+        <input type="file" id="depoFile" accept="image/*" multiple hidden>
+        <div class="depo-pendentes" id="depoPendentes"></div>
+        <div class="adm-actions">
+          <button type="button" class="btn btn-green" id="depoPublicar" disabled>Publicar no site</button>
+          <span class="adm-note" id="depoStatus" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="adm-bar">
+        <h2>Feedback no site</h2>
+        <a class="adm-mini" id="depoVerSite" href="index.html#feedback" target="_blank" rel="noopener">Ver no site</a>
+      </div>
+      <div id="depoLista"></div>
+
+      <div class="adm-card" style="margin-top:22px">
+        <h2>Último passo, uma vez só</h2>
+        <p class="adm-hint" style="margin-bottom:0">Os prints ficam salvos na sua conta. Para quem visita o site conseguir vê-los, a leitura pública dos feedbacks precisa ser liberada no Supabase uma única vez — sem isso, a área de feedback do site continua mostrando o aviso de “em breve”. O comando abaixo libera só os feedbacks, nada mais do painel.</p>
+        <details class="depo-detalhes">
+          <summary>Ver o comando para liberar</summary>
+          <pre class="depo-sql" id="depoSql">grant select on public.matac_config to anon;
+create policy "depoimentos publicos"
+  on public.matac_config
+  for select to anon
+  using (chave = 'depoimentos');</pre>
+          <div class="adm-actions">
+            <button type="button" class="adm-mini" id="depoSqlCopy">Copiar comando</button>
+            <span class="adm-note">Cole no SQL Editor do Supabase e execute uma vez.</span>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1040,6 +1126,10 @@ html.sem-popup body{overflow:auto}
             btn.setAttribute("aria-pressed", feito ? "true" : "false");
             btn.textContent = feito ? "Feito" : "Pendente";
           });
+        }
+        if(linha.chave === "depoimentos" && Array.isArray(linha.valor)){
+          depoimentos = linha.valor.filter(function(d){ return d && typeof d.img === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.img); });
+          renderDepoimentos();
         }
         if(linha.chave === "selo_site" && typeof linha.valor === "string" && linha.valor){
           var sel = document.getElementById("siteSelo");
@@ -1542,6 +1632,233 @@ html.sem-popup body{overflow:auto}
     if(!d){ avisar("Preencha o WhatsApp do cliente."); return; }
     window.open("https://wa.me/" + d + "?text=" + encodeURIComponent(montarMsg()), "_blank", "noopener");
   });
+
+  /* depoimentos: prints enviados pelo painel, salvos na config do Supabase.
+     A pagina principal le a mesma chave e mostra os prints na area de depoimentos. */
+  var depoimentos = [];
+  var depoPendentes = []; /* { img: dataURL ja comprimida, nome: "" } */
+  var depoFile = document.getElementById("depoFile");
+  var depoDrop = document.getElementById("depoDrop");
+  var depoPendentesEl = document.getElementById("depoPendentes");
+  var depoPublicar = document.getElementById("depoPublicar");
+  var depoStatus = document.getElementById("depoStatus");
+  var depoLista = document.getElementById("depoLista");
+
+  /* na previa o admin fica em assets/, entao o site e um nivel acima */
+  if(window.location.pathname.indexOf("/assets/") !== -1){
+    document.getElementById("depoVerSite").setAttribute("href", "../#feedback");
+  }
+
+  function comprimirPrint(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var tentativas = [[1080, .82], [900, .72], [760, .62]];
+          var resultado = null;
+          for(var t = 0; t < tentativas.length; t++){
+            var maxLado = tentativas[t][0];
+            var escala = Math.min(1, maxLado / Math.max(img.naturalWidth, img.naturalHeight));
+            var w = Math.max(1, Math.round(img.naturalWidth * escala));
+            var h = Math.max(1, Math.round(img.naturalHeight * escala));
+            var canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resultado = canvas.toDataURL("image/jpeg", tentativas[t][1]);
+            if(resultado.length < 850000) break; /* ~640 KB por print */
+          }
+          URL.revokeObjectURL(url);
+          resolve(resultado);
+        }catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("imagem invalida")); };
+      img.src = url;
+    });
+  }
+
+  function renderPendentes(){
+    depoPendentesEl.innerHTML = depoPendentes.map(function(p, i){
+      return '<div class="depo-item">' +
+        '<img src="' + p.img + '" alt="Prévia do print ' + (i + 1) + '">' +
+        '<label for="depoNome' + i + '">Nome do cliente (opcional)</label>' +
+        '<input id="depoNome' + i + '" data-depo-nome="' + i + '" autocomplete="off" placeholder="Ex.: Maria S." value="' + esc(p.nome) + '">' +
+        '<button type="button" class="adm-mini danger" data-depo-tirar="' + i + '">Tirar este print</button>' +
+      '</div>';
+    }).join("");
+    var n = depoPendentes.length;
+    depoPublicar.disabled = n === 0;
+    depoPublicar.textContent = n === 0 ? "Publicar no site"
+      : n === 1 ? "Publicar 1 feedback" : "Publicar " + n + " feedbacks";
+    depoStatus.textContent = n === 0 ? "" : "Confira o print e o nome, depois publique.";
+  }
+
+  function receberPrints(arquivos){
+    var imagens = Array.prototype.filter.call(arquivos || [], function(f){
+      return f && f.type && f.type.indexOf("image/") === 0;
+    });
+    if(!imagens.length){ avisar("Escolha uma imagem (print em JPG ou PNG)."); return; }
+    depoStatus.textContent = "Preparando o print…";
+    var fila = Promise.resolve();
+    var falhas = 0;
+    imagens.forEach(function(file){
+      fila = fila.then(function(){
+        return comprimirPrint(file).then(function(dataUrl){
+          depoPendentes.push({ img: dataUrl, nome: "" });
+          renderPendentes();
+        }).catch(function(){ falhas++; });
+      });
+    });
+    fila.then(function(){
+      renderPendentes();
+      if(falhas) avisar("Não consegui ler " + falhas + (falhas === 1 ? " imagem." : " imagens.") + " Tente um print em JPG ou PNG.");
+    });
+  }
+
+  depoFile.addEventListener("change", function(){
+    receberPrints(depoFile.files);
+    depoFile.value = "";
+  });
+  depoDrop.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); depoFile.click(); }
+  });
+  ["dragenter", "dragover"].forEach(function(ev){
+    depoDrop.addEventListener(ev, function(e){ e.preventDefault(); depoDrop.classList.add("arrastando"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    depoDrop.addEventListener(ev, function(e){ e.preventDefault(); depoDrop.classList.remove("arrastando"); });
+  });
+  depoDrop.addEventListener("drop", function(e){
+    receberPrints(e.dataTransfer && e.dataTransfer.files);
+  });
+  document.addEventListener("paste", function(e){
+    var pane = view.querySelector('[data-adm-pane="depoimentos"]');
+    if(!pane || pane.hidden || view.hidden) return;
+    var arquivos = [];
+    var itens = (e.clipboardData && e.clipboardData.items) || [];
+    for(var i = 0; i < itens.length; i++){
+      if(itens[i].type && itens[i].type.indexOf("image/") === 0){
+        var f = itens[i].getAsFile();
+        if(f) arquivos.push(f);
+      }
+    }
+    if(arquivos.length) receberPrints(arquivos);
+  });
+  depoPendentesEl.addEventListener("input", function(e){
+    var campo = e.target.closest("[data-depo-nome]");
+    if(campo) depoPendentes[Number(campo.getAttribute("data-depo-nome"))].nome = campo.value;
+  });
+  depoPendentesEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-depo-tirar]");
+    if(!btn) return;
+    depoPendentes.splice(Number(btn.getAttribute("data-depo-tirar")), 1);
+    renderPendentes();
+  });
+
+  function salvarDepoimentos(){
+    return salvarConfig("depoimentos", depoimentos, "Prints de feedback publicados no site");
+  }
+
+  depoPublicar.addEventListener("click", function(){
+    if(!depoPendentes.length) return;
+    var anteriores = depoimentos;
+    var novos = depoPendentes.map(function(p){
+      return {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        nome: p.nome.trim(),
+        img: p.img,
+        data: new Date().toISOString()
+      };
+    });
+    depoimentos = anteriores.concat(novos);
+    depoPublicar.disabled = true;
+    depoStatus.textContent = "Publicando…";
+    salvarDepoimentos().then(function(){
+      depoPendentes = [];
+      renderPendentes();
+      renderDepoimentos();
+      avisar(novos.length === 1 ? "Feedback publicado no site." : novos.length + " feedbacks publicados no site.");
+    }).catch(function(err){
+      depoimentos = anteriores;
+      depoPublicar.disabled = false;
+      depoStatus.textContent = "";
+      avisar("Não consegui publicar. " + erroAmigavel(err));
+    });
+  });
+
+  function renderDepoimentos(){
+    var selo = document.getElementById("admDepoCount");
+    selo.hidden = depoimentos.length === 0;
+    selo.textContent = depoimentos.length;
+    if(!depoimentos.length){
+      depoLista.innerHTML = '<div class="adm-empty"><b>Nenhum feedback ainda</b>Quando você enviar o primeiro print, ele aparece aqui e na página principal do site.</div>';
+      return;
+    }
+    var ordenados = depoimentos.slice().reverse(); /* mais recentes primeiro */
+    depoLista.innerHTML = '<div class="depo-grid-adm">' + ordenados.map(function(d){
+      var quando = "";
+      if(d.data){
+        var dt = new Date(d.data);
+        if(!isNaN(dt)) quando = "Publicado em " + dt.toLocaleDateString("pt-BR");
+      }
+      return '<article class="depo-card-adm">' +
+        '<img src="' + d.img + '" alt="Print do feedback' + (d.nome ? " de " + esc(d.nome) : "") + '">' +
+        '<input data-depo-renomear="' + esc(d.id) + '" autocomplete="off" placeholder="Nome do cliente (opcional)" value="' + esc(d.nome || "") + '" aria-label="Nome do cliente">' +
+        (quando ? '<p class="meta">' + quando + '</p>' : "") +
+        '<div class="foot"><button type="button" class="adm-mini danger" data-depo-excluir="' + esc(d.id) + '">Excluir</button></div>' +
+      '</article>';
+    }).join("") + '</div>';
+  }
+
+  depoLista.addEventListener("change", function(e){
+    var campo = e.target.closest("[data-depo-renomear]");
+    if(!campo) return;
+    var alvo = depoimentos.filter(function(d){ return d.id === campo.getAttribute("data-depo-renomear"); })[0];
+    if(!alvo) return;
+    var nomeAntes = alvo.nome || "";
+    alvo.nome = campo.value.trim();
+    salvarDepoimentos().then(function(){
+      avisar("Nome atualizado no site.");
+    }).catch(function(){
+      alvo.nome = nomeAntes;
+      campo.value = nomeAntes;
+      avisar("Não consegui salvar o nome. Confira a conexão.");
+    });
+  });
+  depoLista.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-depo-excluir]");
+    if(!btn) return;
+    if(!btn.classList.contains("confirm")){
+      btn.classList.add("confirm");
+      btn.textContent = "Confirmar exclusão";
+      setTimeout(function(){
+        btn.classList.remove("confirm");
+        btn.textContent = "Excluir";
+      }, 3500);
+      return;
+    }
+    var id = btn.getAttribute("data-depo-excluir");
+    var anteriores = depoimentos;
+    depoimentos = depoimentos.filter(function(d){ return d.id !== id; });
+    btn.disabled = true;
+    salvarDepoimentos().then(function(){
+      renderDepoimentos();
+      avisar("Feedback excluído do site.");
+    }).catch(function(){
+      depoimentos = anteriores;
+      btn.disabled = false;
+      avisar("Não consegui excluir. Confira a conexão.");
+    });
+  });
+
+  document.getElementById("depoSqlCopy").addEventListener("click", function(){
+    copiar(document.getElementById("depoSql").textContent.trim(), "Comando copiado.");
+  });
+  renderPendentes();
+  renderDepoimentos();
 
   /* prévia do selo no site (só nesta aba) */
   document.getElementById("admApplySelo").addEventListener("click", function(){
