@@ -389,7 +389,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);position:relative;
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .badge .dot{animation:none}
+  .badge .dot,.cat-balao .dot{animation:none}
   *{transition:none!important}
 }
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -510,16 +510,48 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   color:#b9f6cd;background:var(--green-soft);border:1px solid var(--line2);
   padding:5px 10px;border-radius:999px;white-space:nowrap;
 }
-.cat-note{
-  margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;
-  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
-  padding:20px 22px;
+/* subtítulo em balão enfeitado, em cima do título */
+.cat-balao{
+  position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;
+  border:1px solid rgba(118,255,3,.45);color:#d8ffe2;
+  background:
+    radial-gradient(180px 70px at 12% 0%,rgba(118,255,3,.22),transparent 70%),
+    linear-gradient(100deg,rgba(0,200,83,.28),rgba(0,200,83,.10) 55%,rgba(118,255,3,.14));
+  font-weight:700;font-size:14.5px;line-height:1.35;letter-spacing:.01em;
+  padding:10px 18px 10px 11px;border-radius:999px;margin-bottom:22px;
+  box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(216,255,226,.28);
 }
-.cat-note p{color:var(--muted);font-size:15.5px;max-width:62ch;flex:1 1 320px}
-.cat-note p strong{color:var(--text)}
-.cat-note .btn{flex-shrink:0}
+.cat-balao::before{
+  content:"";position:absolute;inset:3px;border-radius:999px;pointer-events:none;
+  border:1px dashed rgba(118,255,3,.35);
+}
+.cat-balao::after{
+  content:"";position:absolute;left:40px;bottom:-7px;width:13px;height:13px;
+  transform:rotate(45deg);background:#122b18;
+  border-right:1px solid rgba(118,255,3,.45);border-bottom:1px solid rgba(118,255,3,.45);
+}
+.cat-balao-ico{
+  position:relative;flex-shrink:0;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;color:#04140a;
+  background:linear-gradient(180deg,#a8ff57,var(--lime) 55%,var(--green));
+  box-shadow:0 0 0 3px rgba(118,255,3,.18);
+}
+.cat-balao-ico svg{width:19px;height:19px}
+.cat-balao-ico .dot{
+  position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid #0d1a10;
+  box-shadow:0 0 0 0 rgba(118,255,3,.55);animation:pulse 2s infinite;
+}
+.cat-balao-txt{position:relative}
+.cat-balao-txt em{font-style:normal;color:var(--lime)}
+.cat-balao-faiscas{position:relative;flex-shrink:0;display:inline-flex;align-items:center;gap:3px;color:var(--lime)}
+.cat-balao-faiscas svg{display:block}
+.cat-balao-faiscas svg:last-child{opacity:.65;margin-top:9px}
+@media(prefers-reduced-motion:reduce){.cat-balao .dot{animation:none}}
 @media(max-width:560px){
-  .cat-note .btn{flex:1 1 100%}
+  .cat-balao{font-size:13.5px;padding:9px 15px 9px 10px;border-radius:26px;gap:9px}
+  .cat-balao::before{border-radius:23px}
+  .cat-balao-ico{width:31px;height:31px}
   .cat-status{font-size:10.5px;padding:4px 8px}
   .cat-top{flex-direction:column;align-items:flex-start;gap:10px}
   .cat-card h3{font-size:15px;letter-spacing:.01em}
@@ -555,15 +587,13 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
     <a class="back-link" href="../../#inicio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar para a página inicial</a>
 
     <div class="niche-hero">
-      <div class="ico-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-      <div class="d-tag">Catálogo · MATAC.3D</div>
+      <p class="cat-balao"><span class="cat-balao-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.7-9 4.7-9-4.7L12 3Z"/><path d="m3.6 12.3 8.4 4.4 8.4-4.4"/><path d="m3.6 16.8 8.4 4.4 8.4-4.4"/></svg><span class="dot"></span></span><span class="cat-balao-txt"><em>Oficina em preparação</em> — ainda sem peças à venda</span><span class="cat-balao-faiscas" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.9 6.8 3.4 9.3 10.2 10.2-6.8.9-9.3 3.4-10.2 10.2-.9-6.8-3.4-9.3-10.2-10.2C8.6 10.3 11.1 7.8 12 1Z"/></svg><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.9 6.8 3.4 9.3 10.2 10.2-6.8.9-9.3 3.4-10.2 10.2-.9-6.8-3.4-9.3-10.2-10.2C8.6 10.3 11.1 7.8 12 1Z"/></svg></span></p>
       <h1>Catálogo</h1>
-      <p class="longo">As linhas de peças previstas para a abertura da oficina. Quando a produção começar, <strong>cada peça entra aqui com foto real, opções de personalização e preço no orçamento</strong> — por enquanto, explore as linhas e já conte a sua ideia.</p>
+      <p class="longo">As linhas de peças previstas para a abertura da oficina. Quando a produção começar, <strong>cada peça entra aqui com foto real, opções de personalização e preço no orçamento</strong> — por enquanto, explore as linhas e já conte a sua ideia. O anúncio da abertura sai primeiro no Instagram.</p>
       <div class="niche-ctas">
         <a class="btn btn-green" href="https://wa.me/5542999229046?text=Ol%C3%A1%21%20Tudo%20bem%3F%20Vi%20o%20cat%C3%A1logo%20no%20site%20da%20MATAC.3D%20e%20queria%20tirar%20uma%20d%C3%BAvida%20sobre%20uma%20pe%C3%A7a." target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/matac.3d/" target="_blank" rel="noopener">Seguir @matac.3d</a>
       </div>
-      <p class="niche-note">A oficina ainda está em preparação e a produção não começou — ainda não há peças à venda.</p>
     </div>
 
     <div class="niche-block">
@@ -625,10 +655,6 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Não achou o que procurava? A gente cria do zero.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-      </div>
-      <div class="cat-note reveal">
-        <p><strong>Ainda sem peças à venda.</strong> O catálogo enche junto com a abertura da oficina: as primeiras peças de cada linha entram aqui com foto real, e o anúncio sai primeiro no Instagram.</p>
-        <a class="btn btn-ghost" href="https://www.instagram.com/matac.3d/" target="_blank" rel="noopener">Acompanhar no @matac.3d</a>
       </div>
     </div>
 
