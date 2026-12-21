@@ -655,6 +655,27 @@ html.sem-popup body{overflow:auto}
 .depo-detalhes summary{cursor:pointer;font-weight:700;color:var(--lime);padding:8px 0;min-height:40px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 
+/* ---------- pop-up (editor + previa) ---------- */
+.pop-ligado{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.pop-ligado .txt{flex:1;min-width:180px}
+.pop-ligado b{display:block;font-size:16px}
+.pop-ligado span{color:var(--muted);font-size:13.5px}
+.pop-img-atual{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+.pop-previa-palco{background:radial-gradient(420px 240px at 50% -40px,rgba(0,200,83,.20),transparent 70%),var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:grid;place-items:center}
+.pop-previa{width:min(300px,100%)}
+.pop-previa-img{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--panel)}
+.pop-previa-img img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.pop-previa-cartaz{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;border:1.5px dashed var(--line2);border-radius:16px;background:rgba(12,18,13,.5)}
+.pop-previa-cartaz b{display:block;font-family:var(--font-d);text-transform:uppercase;letter-spacing:.04em;font-size:20px;color:var(--text);margin-bottom:6px}
+.pop-previa-texto{margin-top:12px;border:1px solid var(--line2);border-radius:16px;text-align:center;padding:20px 18px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.pop-previa-texto h3{font-family:var(--font-d);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.02}
+.pop-previa-texto p{color:var(--muted);font-size:15px;margin-top:6px;white-space:pre-line}
+.pop-previa-aviso{display:flex;justify-content:center;margin-top:12px}
+.pop-previa-aviso .badge-feriado{background:rgba(120,12,12,.55);text-align:center;line-height:1.25}
+.pop-previa-acoes{display:flex;gap:9px;margin-top:12px}
+.pop-previa-acoes .btn{flex:1 1 0;padding-inline:10px;min-height:48px;font-size:14.5px;pointer-events:none}
+.pop-previa-off{text-align:center;color:var(--muted);font-weight:600;padding:26px 10px}
+
 /* ---------- login admin (Supabase) ---------- */
 #adminView[hidden],#loginView[hidden]{display:none!important}
 .login-wrap{
@@ -777,6 +798,7 @@ html.sem-popup body{overflow:auto}
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="preco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>Precificação</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Mensagens</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="depoimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg>Feedback<span class="adm-tab-count" id="admDepoCount" hidden>0</span></button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="popup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M12 12.5v3.5M12 18.6h.01"/></svg>Pop-up<span class="adm-tab-count" id="admPopCount" hidden>off</span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Site</button>
     </div>
 
@@ -959,6 +981,71 @@ create policy "depoimentos publicos"
       </div>
     </section>
 
+    <!-- POP-UP -->
+    <section class="adm-pane" data-adm-pane="popup" hidden>
+      <div class="adm-cols" style="margin-top:0">
+        <div class="adm-card">
+          <h2>Pop-up de entrada</h2>
+          <p class="adm-hint">A janela que abre quando a pessoa entra no site. Edite, confira na prévia e salve — vale na hora para quem visitar.</p>
+          <div class="pop-ligado">
+            <div class="txt"><b>Mostrar o pop-up</b><span>Desligado, o site abre direto, sem janela.</span></div>
+            <button type="button" class="adm-pill done" id="popLigado" aria-pressed="true">Ligado</button>
+          </div>
+          <div class="adm-form">
+            <div class="adm-field full"><label for="popTitulo">Título (opcional)</label><input id="popTitulo" autocomplete="off" placeholder="Ex.: Oficina aberta!"></div>
+            <div class="adm-field full"><label for="popMensagem">Mensagem (opcional)</label><textarea id="popMensagem" placeholder="Texto abaixo da imagem. Deixe vazio para mostrar só a imagem."></textarea></div>
+            <div class="adm-field full"><label for="popAviso">Aviso em destaque (opcional)</label><input id="popAviso" autocomplete="off" placeholder="Ex.: Fechado nos feriados · 25/12 e 01/01"></div>
+            <div class="adm-field"><label for="popBotaoTexto">Texto do botão</label><input id="popBotaoTexto" autocomplete="off" placeholder="Seguir @matac.3d"></div>
+            <div class="adm-field"><label for="popBotaoUrl">Link do botão</label><input id="popBotaoUrl" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/matac.3d/"></div>
+            <div class="adm-field"><label for="popInicio">Começa em (opcional)</label><input id="popInicio" type="date"></div>
+            <div class="adm-field"><label for="popFim">Termina em (opcional)</label><input id="popFim" type="date"></div>
+          </div>
+          <label class="depo-drop" id="popDrop" for="popFile" tabindex="0" style="margin-top:16px;padding:24px 18px">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg>
+            <b>Trocar a imagem</b>
+            <span>Toque para escolher da galeria ou arraste para cá. Cartaz vertical (9:16), JPG ou PNG.</span>
+          </label>
+          <input type="file" id="popFile" accept="image/*" hidden>
+          <div class="pop-img-atual">
+            <span class="adm-note" id="popImgEstado">Imagem: cartaz atual (Oficina em montagem).</span>
+            <button type="button" class="adm-mini" id="popImgPadrao">Usar cartaz atual</button>
+            <button type="button" class="adm-mini" id="popImgNenhuma">Sem imagem</button>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-green" id="popSalvar">Salvar pop-up</button>
+            <button type="button" class="adm-mini danger" id="popPadrao">Voltar ao padrão</button>
+            <span class="adm-note" id="popStatus" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="adm-card">
+          <h2>Prévia</h2>
+          <p class="adm-hint">Como a janela aparece para quem entra no site. Os botões de baixo são sempre o seu botão + “Entrar no site”.</p>
+          <div class="pop-previa-palco">
+            <div class="pop-previa" id="popPrevia"></div>
+          </div>
+          <div class="adm-actions">
+            <a class="adm-mini" id="popVerSite" href="index.html" target="_blank" rel="noopener">Ver no site</a>
+          </div>
+        </div>
+      </div>
+      <div class="adm-card" style="margin-top:22px">
+        <h2>Último passo, uma vez só</h2>
+        <p class="adm-hint" style="margin-bottom:0">O pop-up fica salvo na sua conta. Para quem visita o site conseguir lê-lo, a leitura pública do pop-up precisa ser liberada no Supabase uma única vez — sem isso, o site continua mostrando o pop-up padrão. O comando abaixo libera só o pop-up, nada mais do painel.</p>
+        <details class="depo-detalhes">
+          <summary>Ver o comando para liberar</summary>
+          <pre class="depo-sql" id="popSql">grant select on public.matac_config to anon;
+create policy "popup publico"
+  on public.matac_config
+  for select to anon
+  using (chave = 'popup');</pre>
+          <div class="adm-actions">
+            <button type="button" class="adm-mini" id="popSqlCopy">Copiar comando</button>
+            <span class="adm-note">Cole no SQL Editor do Supabase e execute uma vez.</span>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- SITE -->
     <section class="adm-pane" data-adm-pane="site" hidden>
       <div class="adm-cols" style="margin-top:0">
@@ -1130,6 +1217,9 @@ create policy "depoimentos publicos"
         if(linha.chave === "depoimentos" && Array.isArray(linha.valor)){
           depoimentos = linha.valor.filter(function(d){ return d && typeof d.img === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.img); });
           renderDepoimentos();
+        }
+        if(linha.chave === "popup" && linha.valor && typeof linha.valor === "object"){
+          preencherPopup(linha.valor);
         }
         if(linha.chave === "selo_site" && typeof linha.valor === "string" && linha.valor){
           var sel = document.getElementById("siteSelo");
@@ -1859,6 +1949,195 @@ create policy "depoimentos publicos"
   });
   renderPendentes();
   renderDepoimentos();
+
+  /* pop-up de entrada: editado aqui, salvo na config do Supabase
+     (chave "popup"). A pagina principal le a mesma chave e mostra a
+     janela do jeito que estiver salva; sem nada salvo, vale o padrao. */
+  var POP_PADRAO = {
+    ligado: true, titulo: "", mensagem: "",
+    aviso: "Fechado nos feriados \u00b7 25/12 e 01/01",
+    botaoTexto: "Seguir @matac.3d",
+    botaoUrl: "https://www.instagram.com/matac.3d/",
+    imagem: "", inicio: "", fim: ""
+  };
+  var popImagem = ""; /* "" = cartaz atual, "nenhuma" = sem imagem, dataURL = enviada */
+  var popLigadoBtn = document.getElementById("popLigado");
+  var popStatus = document.getElementById("popStatus");
+  var popPrevia = document.getElementById("popPrevia");
+  var popImgEstado = document.getElementById("popImgEstado");
+
+  if(window.location.pathname.indexOf("/assets/") !== -1){
+    document.getElementById("popVerSite").setAttribute("href", "../");
+  }
+
+  function popValor(id){ return document.getElementById(id).value.trim(); }
+  function coletarPopup(){
+    return {
+      ligado: popLigadoBtn.getAttribute("aria-pressed") === "true",
+      titulo: popValor("popTitulo"),
+      mensagem: popValor("popMensagem"),
+      aviso: popValor("popAviso"),
+      botaoTexto: popValor("popBotaoTexto"),
+      botaoUrl: popValor("popBotaoUrl"),
+      imagem: popImagem,
+      inicio: document.getElementById("popInicio").value || "",
+      fim: document.getElementById("popFim").value || ""
+    };
+  }
+  function renderPreviaPopup(){
+    var cfg = coletarPopup();
+    var selo = document.getElementById("admPopCount");
+    selo.hidden = cfg.ligado;
+    selo.textContent = "off";
+    popImgEstado.textContent = cfg.imagem === "nenhuma"
+      ? "Imagem: nenhuma (só texto)."
+      : cfg.imagem ? "Imagem: a que você enviou."
+      : "Imagem: cartaz atual (Oficina em montagem).";
+    if(!cfg.ligado){
+      popPrevia.innerHTML = '<div class="pop-previa-off">Pop-up desligado.<br>O site abre direto, sem janela.</div>';
+      return;
+    }
+    var html = "";
+    if(cfg.imagem === "nenhuma"){
+      /* sem imagem */
+    } else if(cfg.imagem){
+      html += '<div class="pop-previa-img"><img src="' + cfg.imagem + '" alt="Prévia da imagem do pop-up"></div>';
+    } else {
+      html += '<div class="pop-previa-cartaz"><div><b>Oficina em montagem</b>Cartaz atual do site</div></div>';
+    }
+    if(cfg.titulo || cfg.mensagem){
+      html += '<div class="pop-previa-texto">' +
+        (cfg.titulo ? "<h3>" + esc(cfg.titulo) + "</h3>" : "") +
+        (cfg.mensagem ? "<p>" + esc(cfg.mensagem) + "</p>" : "") +
+        "</div>";
+    }
+    if(cfg.aviso){
+      html += '<div class="pop-previa-aviso"><span class="badge badge-feriado">' + esc(cfg.aviso) + "</span></div>";
+    }
+    html += '<div class="pop-previa-acoes">' +
+      (cfg.botaoTexto ? '<span class="btn btn-green">' + esc(cfg.botaoTexto) + "</span>" : "") +
+      '<span class="btn btn-ghost">Entrar no site</span></div>';
+    popPrevia.innerHTML = html;
+  }
+  function preencherPopup(cfg){
+    cfg = cfg || {};
+    var ligado = cfg.ligado !== false;
+    popLigadoBtn.setAttribute("aria-pressed", ligado ? "true" : "false");
+    popLigadoBtn.classList.toggle("done", ligado);
+    popLigadoBtn.textContent = ligado ? "Ligado" : "Desligado";
+    document.getElementById("popTitulo").value = typeof cfg.titulo === "string" ? cfg.titulo : "";
+    document.getElementById("popMensagem").value = typeof cfg.mensagem === "string" ? cfg.mensagem : "";
+    document.getElementById("popAviso").value = typeof cfg.aviso === "string" ? cfg.aviso : POP_PADRAO.aviso;
+    document.getElementById("popBotaoTexto").value = typeof cfg.botaoTexto === "string" ? cfg.botaoTexto : POP_PADRAO.botaoTexto;
+    document.getElementById("popBotaoUrl").value = typeof cfg.botaoUrl === "string" ? cfg.botaoUrl : POP_PADRAO.botaoUrl;
+    document.getElementById("popInicio").value = typeof cfg.inicio === "string" ? cfg.inicio : "";
+    document.getElementById("popFim").value = typeof cfg.fim === "string" ? cfg.fim : "";
+    popImagem = (cfg.imagem === "nenhuma" ||
+      (typeof cfg.imagem === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(cfg.imagem)))
+      ? cfg.imagem : "";
+    renderPreviaPopup();
+  }
+  popLigadoBtn.addEventListener("click", function(){
+    var ligado = popLigadoBtn.getAttribute("aria-pressed") !== "true";
+    popLigadoBtn.setAttribute("aria-pressed", ligado ? "true" : "false");
+    popLigadoBtn.classList.toggle("done", ligado);
+    popLigadoBtn.textContent = ligado ? "Ligado" : "Desligado";
+    renderPreviaPopup();
+  });
+  ["popTitulo","popMensagem","popAviso","popBotaoTexto","popBotaoUrl","popInicio","popFim"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", renderPreviaPopup);
+  });
+  var popFile = document.getElementById("popFile");
+  var popDrop = document.getElementById("popDrop");
+  function receberImagemPopup(arquivos){
+    var file = arquivos && arquivos[0];
+    if(!file || !file.type || file.type.indexOf("image/") !== 0){
+      avisar("Escolha uma imagem em JPG ou PNG.");
+      return;
+    }
+    popStatus.textContent = "Preparando a imagem…";
+    comprimirPrint(file).then(function(dataUrl){
+      popImagem = dataUrl;
+      popStatus.textContent = "Imagem pronta. Salve para valer no site.";
+      renderPreviaPopup();
+    }).catch(function(){
+      popStatus.textContent = "";
+      avisar("Não consegui ler essa imagem. Tente um JPG ou PNG.");
+    });
+  }
+  popFile.addEventListener("change", function(){
+    receberImagemPopup(popFile.files);
+    popFile.value = "";
+  });
+  popDrop.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); popFile.click(); }
+  });
+  ["dragenter","dragover"].forEach(function(ev){
+    popDrop.addEventListener(ev, function(e){ e.preventDefault(); popDrop.classList.add("arrastando"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    popDrop.addEventListener(ev, function(e){ e.preventDefault(); popDrop.classList.remove("arrastando"); });
+  });
+  popDrop.addEventListener("drop", function(e){
+    receberImagemPopup(e.dataTransfer && e.dataTransfer.files);
+  });
+  document.getElementById("popImgPadrao").addEventListener("click", function(){
+    popImagem = "";
+    renderPreviaPopup();
+  });
+  document.getElementById("popImgNenhuma").addEventListener("click", function(){
+    popImagem = "nenhuma";
+    renderPreviaPopup();
+  });
+  document.getElementById("popSalvar").addEventListener("click", function(){
+    var cfg = coletarPopup();
+    if(cfg.botaoTexto && cfg.botaoUrl && !/^https:\/\//.test(cfg.botaoUrl)){
+      avisar("O link do botão precisa começar com https://");
+      return;
+    }
+    if(cfg.inicio && cfg.fim && cfg.fim < cfg.inicio){
+      avisar("A data de término está antes da de começo.");
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    popStatus.textContent = "Salvando…";
+    salvarConfig("popup", cfg, "Pop-up de entrada editado no painel").then(function(){
+      btn.disabled = false;
+      popStatus.textContent = cfg.ligado ? "Salvo. Já vale para quem entrar no site." : "Salvo. O site abre sem pop-up.";
+      avisar("Pop-up salvo.");
+    }).catch(function(err){
+      btn.disabled = false;
+      popStatus.textContent = "";
+      avisar("Não consegui salvar o pop-up. " + erroAmigavel(err));
+    });
+  });
+  var popPadraoBtn = document.getElementById("popPadrao");
+  popPadraoBtn.addEventListener("click", function(){
+    if(!popPadraoBtn.classList.contains("confirm")){
+      popPadraoBtn.classList.add("confirm");
+      popPadraoBtn.textContent = "Confirmar: voltar ao padrão?";
+      setTimeout(function(){
+        popPadraoBtn.classList.remove("confirm");
+        popPadraoBtn.textContent = "Voltar ao padrão";
+      }, 4000);
+      return;
+    }
+    popPadraoBtn.classList.remove("confirm");
+    popPadraoBtn.textContent = "Voltar ao padrão";
+    sbApi("/rest/v1/matac_config?chave=eq.popup", { method: "DELETE", prefer: "return=minimal" })
+      .then(function(){
+        preencherPopup(POP_PADRAO);
+        popStatus.textContent = "Padrão restaurado: cartaz Oficina em montagem.";
+        avisar("Pop-up voltou ao padrão.");
+      }).catch(function(err){
+        avisar("Não consegui restaurar. " + erroAmigavel(err));
+      });
+  });
+  document.getElementById("popSqlCopy").addEventListener("click", function(){
+    copiar(document.getElementById("popSql").textContent.trim(), "Comando copiado.");
+  });
+  preencherPopup(POP_PADRAO);
 
   /* prévia do selo no site (só nesta aba) */
   document.getElementById("admApplySelo").addEventListener("click", function(){
