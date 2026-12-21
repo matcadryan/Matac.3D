@@ -647,6 +647,11 @@ html.sem-popup body{overflow:auto}
   padding:12px 14px;font-size:14.5px;font-weight:600;
 }
 .login-erro[hidden]{display:none}
+.login-ok{
+  background:#0a2a16;border:1px solid #1f7a3d;color:#b9f4cd;border-radius:11px;
+  padding:12px 14px;font-size:14.5px;font-weight:600;
+}
+.login-ok[hidden]{display:none}
 .login-btn{width:100%}
 .login-btn[disabled]{opacity:.65;cursor:wait}
 .login-esqueci{
@@ -654,6 +659,7 @@ html.sem-popup body{overflow:auto}
   font-weight:700;font-size:14.5px;padding:8px;min-height:40px;text-decoration:underline;text-underline-offset:3px;
 }
 .login-esqueci:hover{color:var(--lime)}
+.login-esqueci[disabled]{opacity:.6;cursor:wait;text-decoration:none}
 .login-note{color:var(--muted2);font-size:13.5px;text-align:center;margin-top:16px;min-height:20px}
 .login-voltar{display:block;text-align:center;margin-top:10px;color:var(--muted);font-weight:700;font-size:15px;text-decoration:none;padding:10px;min-height:44px}
 .login-voltar:hover{color:var(--lime)}
@@ -689,6 +695,7 @@ html.sem-popup body{overflow:auto}
         </div>
       </div>
       <p class="login-erro" id="loginErro" role="alert" hidden></p>
+      <p class="login-ok" id="loginOk" role="status" hidden></p>
       <button type="submit" class="btn btn-green login-btn" id="loginBtn">Entrar</button>
       <button type="button" class="login-esqueci" id="loginEsqueci">Esqueci a senha</button>
     </form>
@@ -961,6 +968,7 @@ html.sem-popup body{overflow:auto}
     if(/invalid login credentials/i.test(msg)) return "E-mail ou senha incorretos.";
     if(/email not confirmed/i.test(msg)) return "Este e-mail ainda não foi confirmado no Supabase.";
     if(/failed to fetch|networkerror|load failed/i.test(msg)) return "Sem conexão com o Supabase. Confira a internet e tente de novo.";
+    if(/rate|too many|429/i.test(msg)) return "Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo.";
     if(/password/i.test(msg) && /least|short|6/i.test(msg)) return "A senha precisa ter pelo menos 6 caracteres.";
     return msg || "Algo deu errado. Tente de novo.";
   }
@@ -1068,13 +1076,26 @@ html.sem-popup body{overflow:auto}
       });
     });
   }
-  /* link de recuperacao de senha vindo do e-mail (#type=recovery) */
+  /* link de recuperacao de senha vindo do e-mail (#type=recovery);
+     link vencido ou ja usado volta com #error=... e precisa avisar */
   var hashParams = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+  var queryParams = new URLSearchParams(String(window.location.search || "").replace(/^\?/, ""));
   var tokenRecuperacao = hashParams.get("type") === "recovery" ? hashParams.get("access_token") : null;
+  var erroRecuperacao = hashParams.get("error") || hashParams.get("error_code") ||
+    queryParams.get("error") || queryParams.get("error_code");
+  if(tokenRecuperacao || erroRecuperacao){
+    /* tira o token/erro do endereco na hora, para nao ficar no historico */
+    try { history.replaceState(null, "", window.location.pathname); } catch(e){}
+  }
   if(tokenRecuperacao){
     document.getElementById("loginForm").hidden = true;
     document.getElementById("resetForm").hidden = false;
     loginStatus.textContent = "Defina a nova senha do admin.";
+    document.getElementById("resetSenha").focus();
+  } else if(erroRecuperacao){
+    mostrarLogin("Peça um link novo para trocar a senha.");
+    loginErro.textContent = "Esse link expirou ou já foi usado. Digite seu e-mail e toque em “Esqueci a senha” para receber um link novo.";
+    loginErro.hidden = false;
   } else {
     entrarComSessaoSalva();
   }
@@ -1098,6 +1119,7 @@ html.sem-popup body{overflow:auto}
     var senha = document.getElementById("loginSenha").value;
     var btn = document.getElementById("loginBtn");
     loginErro.hidden = true;
+    document.getElementById("loginOk").hidden = true;
     btn.disabled = true; btn.textContent = "Entrando…";
     sbFetch("/auth/v1/token?grant_type=password", {
       method: "POST", body: { email: email, password: senha }
@@ -1114,23 +1136,60 @@ html.sem-popup body{overflow:auto}
       btn.disabled = false; btn.textContent = "Entrar";
     });
   });
+  function enderecoPainel(){
+    /* O link do e-mail precisa voltar para o admin publicado e
+       liberado no Supabase. Aberto na previa, o endereco daqui nao
+       serve de retorno, entao vale o admin do site no ar. */
+    if(window.location.hostname === "matac-3d.vercel.app" && /admin\.html$/.test(window.location.pathname)){
+      return window.location.origin + window.location.pathname;
+    }
+    return "https://matac-3d.vercel.app/admin.html";
+  }
+  var reenvioTimer = null;
   document.getElementById("loginEsqueci").addEventListener("click", function(){
-    var email = document.getElementById("loginEmail").value.trim();
+    var btn = this;
+    var campoEmail = document.getElementById("loginEmail");
+    var email = campoEmail.value.trim();
+    var loginOk = document.getElementById("loginOk");
     loginErro.hidden = true;
-    if(!email){
-      loginErro.textContent = "Digite seu e-mail aqui em cima e toque em “Esqueci a senha” de novo.";
+    loginOk.hidden = true;
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      loginErro.textContent = "Digite seu e-mail de admin aqui em cima e toque em “Esqueci a senha” de novo.";
       loginErro.hidden = false;
-      document.getElementById("loginEmail").focus();
+      campoEmail.focus();
       return;
     }
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
     loginStatus.textContent = "Enviando o link de troca de senha…";
-    sbFetch("/auth/v1/recover", {
+    /* o Supabase le o redirect_to da URL do pedido, nao do corpo:
+       no corpo ele e ignorado e o link do e-mail cai na pagina errada */
+    sbFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent(enderecoPainel()), {
       method: "POST",
-      body: { email: email, redirect_to: window.location.origin + window.location.pathname }
+      body: { email: email }
     }).then(function(){
-      loginStatus.textContent = "Se esse e-mail for o do admin, o link para trocar a senha chega nele.";
+      loginOk.textContent = "Se esse e-mail for o do admin, o link para criar a senha nova chega nele. Confira também o lixo eletrônico/spam. O link vale por pouco tempo e só pode ser usado uma vez.";
+      loginOk.hidden = false;
+      loginStatus.textContent = "Link de recuperação pedido.";
+      var espera = 60;
+      btn.textContent = "Reenviar em " + espera + "s";
+      clearInterval(reenvioTimer);
+      reenvioTimer = setInterval(function(){
+        espera--;
+        if(espera <= 0){
+          clearInterval(reenvioTimer);
+          btn.disabled = false;
+          btn.textContent = "Esqueci a senha";
+        } else {
+          btn.textContent = "Reenviar em " + espera + "s";
+        }
+      }, 1000);
     }).catch(function(err){
-      loginStatus.textContent = erroAmigavel(err);
+      btn.disabled = false;
+      btn.textContent = "Esqueci a senha";
+      loginErro.textContent = erroAmigavel(err);
+      loginErro.hidden = false;
+      loginStatus.textContent = "Não consegui enviar o link.";
     });
   });
   document.getElementById("resetForm").addEventListener("submit", function(e){
@@ -1139,6 +1198,11 @@ html.sem-popup body{overflow:auto}
     var btn = document.getElementById("resetBtn");
     var erro = document.getElementById("resetErro");
     erro.hidden = true;
+    if(!tokenRecuperacao){
+      erro.textContent = "Esse link não está mais válido. Volte ao login e peça um link novo em “Esqueci a senha”.";
+      erro.hidden = false;
+      return;
+    }
     btn.disabled = true; btn.textContent = "Salvando…";
     sbFetch("/auth/v1/user", { method: "PUT", body: { password: nova } }, tokenRecuperacao)
       .then(function(){
