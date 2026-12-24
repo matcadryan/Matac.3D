@@ -613,6 +613,27 @@ html.sem-popup body{overflow:auto}
 .adm-toast.show{opacity:1;transform:translate(-50%,0)}
 
 
+/* ---------- cadastros do site ---------- */
+.cad-alerta{border:1px solid rgba(255,183,77,.55);background:rgba(255,152,0,.10);color:#ffe1b3;border-radius:14px;padding:15px 17px;margin-bottom:18px;font-size:15px}
+.cad-alerta b{color:#fff3e0}
+.cad-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.cad-tools h2{font-family:var(--font-d);font-weight:800;text-transform:uppercase;font-size:26px;margin-right:auto}
+.cad-busca{flex:1 1 220px;min-width:0;font-family:var(--font-b);font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;min-height:46px}
+.cad-busca:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--green)}
+.cad-tools select{font-family:var(--font-b);font-size:15px;font-weight:600;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:10px 12px;min-height:46px;max-width:100%}
+.cad-status{display:inline-flex;align-items:center;font-family:var(--font-d);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--lime);border:1px solid var(--line2);background:var(--green-soft);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cad-status.novo{background:var(--lime);border-color:var(--lime);color:#03130a}
+.cad-status.arquivado{color:var(--muted2);background:transparent}
+.cad-detalhes{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.cad-detalhes summary{cursor:pointer;font-weight:700;color:var(--lime);padding:9px 0;min-height:42px}
+.cad-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px;margin-top:6px}
+@media(max-width:640px){.cad-dl{grid-template-columns:minmax(0,1fr)}}
+.cad-dl dt{color:var(--muted2);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cad-dl dd{font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.cad-dl dd a{color:var(--lime)}
+.cad-nota{color:var(--muted2);font-size:13.5px;margin-top:10px}
+.adm-mini[disabled]{opacity:.55;cursor:not-allowed}
+
 /* ---------- depoimentos (prints) ---------- */
 .adm-tab-count{background:var(--green-soft);border:1px solid var(--line2);color:var(--lime);border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:700}
 .adm-tab[aria-selected="true"] .adm-tab-count{background:rgba(3,19,10,.16);border-color:rgba(3,19,10,.35);color:#03130a}
@@ -675,6 +696,64 @@ html.sem-popup body{overflow:auto}
 .pop-previa-acoes{display:flex;gap:9px;margin-top:12px}
 .pop-previa-acoes .btn{flex:1 1 0;padding-inline:10px;min-height:48px;font-size:14.5px;pointer-events:none}
 .pop-previa-off{text-align:center;color:var(--muted);font-weight:600;padding:26px 10px}
+
+
+/* ---------- aniversariantes + mensagens programadas ---------- */
+.aniv-filtros{display:flex;gap:8px;flex-wrap:wrap}
+.aniv-filtros button{
+  font-family:var(--font-b);font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;
+  padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);
+}
+.aniv-filtros button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#03130a}
+.aniv-lista{list-style:none;display:grid;gap:12px}
+.aniv-item{
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0;
+}
+.aniv-item.hoje{border-color:var(--green)}
+.aniv-avatar{
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-d);font-weight:800;font-size:22px;color:#03130a;
+  background:linear-gradient(180deg,#2bff85,var(--green));
+}
+.aniv-item b{display:block;font-size:17.5px;line-height:1.2;overflow-wrap:anywhere}
+.aniv-item .aniv-sub{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.aniv-quando{
+  font-family:var(--font-d);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:15px;
+  color:var(--lime);border:1px solid var(--line2);background:var(--green-soft);
+  border-radius:999px;padding:7px 13px;white-space:nowrap;text-align:center;
+}
+.aniv-quando.hoje{background:var(--lime);border-color:var(--lime);color:#03130a}
+.aniv-item .aniv-acoes{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:9px}
+.aniv-bolha{
+  max-width:560px;background:#0b3d22;border:1px solid #14532d;color:#e7f6ec;
+  border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.fila-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;min-width:0}
+.fila-item.pronta{border-color:var(--green)}
+.fila-item.fim{opacity:.62}
+.fila-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fila-head b{font-family:var(--font-d);font-weight:700;font-size:23px;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
+.fila-status{
+  margin-left:auto;font-family:var(--font-d);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:14px;
+  color:var(--lime);border:1px solid var(--line2);background:var(--green-soft);border-radius:999px;padding:6px 12px;white-space:nowrap;
+}
+.fila-item.pronta .fila-status{background:var(--lime);border-color:var(--lime);color:#03130a}
+.fila-meta{color:var(--muted);font-size:14.5px;margin-top:4px}
+.fila-msg{margin-top:12px}
+.fila-acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.adm-mini[disabled]{opacity:.5;cursor:not-allowed}
+.aniv-api{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg2);color:var(--muted);font-size:14.5px}
+.aniv-api b{color:var(--text)}
+@media(max-width:640px){
+  .aniv-item{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px}
+  .aniv-avatar{width:48px;height:48px}
+  .aniv-quando{grid-column:2;justify-self:start}
+  .aniv-item .aniv-acoes{grid-column:1/-1}
+  .aniv-item .aniv-acoes .adm-mini{flex:1 1 auto;justify-content:center}
+  .fila-status{margin-left:0}
+  .fila-acoes .adm-mini{flex:1 1 auto;justify-content:center}
+}
 
 /* ---------- login admin (Supabase) ---------- */
 #adminView[hidden],#loginView[hidden]{display:none!important}
@@ -794,9 +873,11 @@ html.sem-popup body{overflow:auto}
 
     <div class="adm-tabs" role="tablist" aria-label="Áreas do painel">
       <button type="button" class="adm-tab" role="tab" aria-selected="true" data-adm-tab="geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Visão geral</button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="cadastros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.4 3.4-5.2 6.5-5.2 1.5 0 2.9.4 4 1.2"/><path d="M18.5 14.5v6M15.5 17.5h6"/></svg>Cadastros<span class="adm-tab-count" id="admCadCount" hidden></span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Pedidos</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="preco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>Precificação</button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Mensagens</button>
+      <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="aniversariantes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 17c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M12 9V6.5"/><path d="M12 3.2c.9.8.9 1.9 0 2.8-.9-.9-.9-2 0-2.8Z"/></svg>Aniversariantes<span class="adm-tab-count" id="admAnivCount" hidden></span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="depoimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg>Feedback<span class="adm-tab-count" id="admDepoCount" hidden>0</span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="popup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M12 12.5v3.5M12 18.6h.01"/></svg>Pop-up<span class="adm-tab-count" id="admPopCount" hidden>off</span></button>
       <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Site</button>
@@ -832,6 +913,233 @@ html.sem-popup body{overflow:auto}
             <a href="https://analytics.google.com/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Visitas do site<small>Google Analytics</small></span></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CADASTROS DO SITE -->
+    <section class="adm-pane" data-adm-pane="cadastros" hidden>
+      <div class="cad-alerta"><b>Antes de valer no site ao vivo:</b> rode o SQL de configuração no fim desta aba (uma vez, no Supabase) e teste um cadastro real no site conferindo aqui com o seu login. Sem rodar esse SQL e sem esse teste, o salvamento não funciona no ao vivo — o site mostra o erro para a pessoa e oferece enviar o cadastro completo pelo WhatsApp, sem fingir que salvou.</div>
+      <div class="adm-card">
+        <h2>Cadastros do site</h2>
+        <p class="adm-hint" style="margin-bottom:0">Quem se cadastra na página de cadastro cai aqui, tudo junto e do mais novo para o mais antigo. Só você, logado no painel, enxerga estes dados — quem visita o site só consegue enviar, não consegue ver cadastro de ninguém. Depois de salvar, a pessoa confirma no seu WhatsApp com uma mensagem curta.</p>
+      </div>
+
+      <div class="cad-tools">
+        <h2>Recebidos</h2>
+        <input class="cad-busca" id="cadBusca" type="search" autocomplete="off" placeholder="Buscar por nome, WhatsApp ou cidade" aria-label="Buscar cadastros por nome, WhatsApp ou cidade">
+        <select id="cadFiltro" aria-label="Filtrar cadastros por status">
+          <option value="">Todos os status</option>
+          <option value="novo">Novo</option>
+          <option value="ja_falei">Já falei</option>
+          <option value="arquivado">Arquivado</option>
+        </select>
+        <button type="button" class="adm-mini" id="cadAtualizar">Atualizar lista</button>
+      </div>
+      <p class="adm-note" id="cadContagem" style="margin-bottom:12px" aria-live="polite"></p>
+      <div class="adm-list" id="cadLista"></div>
+
+      <div class="adm-card" style="margin-top:22px">
+        <h2>Configuração: tabela dos cadastros</h2>
+        <p class="adm-hint">Passo a passo, uma vez só: <b>1)</b> copie o SQL abaixo; <b>2)</b> cole no SQL Editor do Supabase, no projeto da MATAC.3D, e execute; <b>3)</b> faça um cadastro de teste no site; <b>4)</b> confira se ele aparece aqui, com o seu login. O SQL cria a tabela <b>matac_cadastros</b> já protegida: visitante só envia (com limites de tamanho e status inicial “novo”), sem ler, alterar ou excluir nada; só a sua conta de admin lê, muda o status e exclui — outra conta logada não acessa. Antes de rodar, confira em Authentication &gt; Users no Supabase que só existe a sua conta: o SQL só libera o acesso se existir exatamente 1 conta; se houver mais de uma, ele não libera ninguém — pare e confira antes de continuar. Conta criada depois não entra sozinha. Mantenha também o cadastro público de novos usuários desativado. Rodar o SQL de novo não apaga cadastros já salvos.</p>
+        <details class="depo-detalhes" open>
+          <summary>Ver o SQL completo</summary>
+          <pre class="depo-sql" id="cadSql">-- MATAC.3D: cadastros enviados pelo site.
+-- Rode uma vez no SQL Editor do Supabase (projeto da MATAC.3D).
+-- Pode rodar de novo: nao apaga cadastros ja salvos.
+create extension if not exists pgcrypto;
+
+create table if not exists public.matac_cadastros (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  status text not null default 'novo'
+    check (status in ('novo', 'ja_falei', 'arquivado')),
+  nome text not null
+    check (char_length(btrim(nome)) between 3 and 120),
+  whatsapp text not null
+    check (char_length(whatsapp) between 10 and 20
+           and whatsapp ~ '^[0-9 ()+-]+$'),
+  email text
+    check (email is null or (char_length(email) <= 160
+           and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
+  cidade_uf text not null
+    check (char_length(btrim(cidade_uf)) between 3 and 120),
+  nascimento date
+    check (nascimento is null
+           or (nascimento >= date '1900-01-01'
+               and nascimento <= current_date)),
+  instagram text
+    check (instagram is null or char_length(instagram) <= 60),
+  autoriza_mensagens boolean not null default false,
+  categoria text not null
+    check (char_length(btrim(categoria)) between 2 and 80),
+  ideia text not null
+    check (char_length(btrim(ideia)) between 3 and 2000),
+  quantidade integer not null default 1
+    check (quantidade between 1 and 999),
+  tamanho text
+    check (tamanho is null or char_length(tamanho) <= 120),
+  cor text
+    check (cor is null or char_length(cor) <= 80),
+  personalizacao text
+    check (personalizacao is null
+           or char_length(personalizacao) <= 300),
+  recebimento text not null
+    check (char_length(btrim(recebimento)) between 2 and 80),
+  endereco text
+    check (endereco is null or char_length(endereco) <= 500),
+  previsao_data date
+    check (previsao_data is null
+           or (previsao_data >= date '2020-01-01'
+               and previsao_data <= date '2100-12-31')),
+  observacoes text
+    check (observacoes is null
+           or char_length(observacoes) <= 2000),
+  origem text not null default 'site'
+    check (origem = 'site')
+);
+
+create index if not exists matac_cadastros_created_idx
+  on public.matac_cadastros (created_at desc);
+create index if not exists matac_cadastros_status_idx
+  on public.matac_cadastros (status, created_at desc);
+create index if not exists matac_cadastros_aniversario_idx
+  on public.matac_cadastros (nascimento)
+  where nascimento is not null and autoriza_mensagens;
+
+create or replace function public.matac_cadastros_touch()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists matac_cadastros_touch
+  on public.matac_cadastros;
+create trigger matac_cadastros_touch
+  before update on public.matac_cadastros
+  for each row execute function public.matac_cadastros_touch();
+
+-- Quem pode ler os cadastros: somente a conta de admin, por UUID,
+-- nesta lista. Antes de rodar, confira em Authentication > Users
+-- que so existe a sua conta: o SQL so libera alguem se existir
+-- EXATAMENTE 1 conta no Auth. Se houver mais de uma, nao libera
+-- ninguem (pare e confira). Conta criada depois nao entra sozinha.
+create table if not exists public.matac_admins (
+  user_id uuid primary key,
+  created_at timestamptz not null default now()
+);
+alter table public.matac_admins enable row level security;
+revoke all on table public.matac_admins
+  from public, anon, authenticated;
+insert into public.matac_admins (user_id)
+  select id from auth.users
+  where (select count(*) from auth.users) = 1
+  on conflict (user_id) do nothing;
+
+create or replace function public.matac_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.matac_admins
+    where user_id = auth.uid()
+  );
+$$;
+revoke all on function public.matac_is_admin()
+  from public, anon;
+grant execute on function public.matac_is_admin()
+  to authenticated;
+
+alter table public.matac_cadastros enable row level security;
+
+revoke all on table public.matac_cadastros
+  from public, anon, authenticated;
+-- Visitante: so ENVIAR cadastro. Nao le, nao altera, nao exclui.
+grant insert on table public.matac_cadastros to anon;
+-- Painel logado: SO quem esta na lista matac_admins le, muda o status
+-- (somente status/updated_at) e exclui. Outra conta logada, nao.
+grant select, delete
+  on table public.matac_cadastros to authenticated;
+grant update (status, updated_at)
+  on table public.matac_cadastros to authenticated;
+
+drop policy if exists "cadastro publico envia"
+  on public.matac_cadastros;
+create policy "cadastro publico envia"
+  on public.matac_cadastros
+  for insert to anon
+  with check (
+    status = 'novo'
+    and origem = 'site'
+    and created_at >= now() - interval '10 minutes'
+    and created_at <= now() + interval '10 minutes'
+    and updated_at >= now() - interval '10 minutes'
+    and updated_at <= now() + interval '10 minutes'
+    and char_length(btrim(nome)) between 3 and 120
+    and char_length(whatsapp) between 10 and 20
+    and whatsapp ~ '^[0-9 ()+-]+$'
+    and (email is null or (char_length(email) <= 160
+         and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'))
+    and char_length(btrim(cidade_uf)) between 3 and 120
+    and (nascimento is null
+         or (nascimento >= date '1900-01-01'
+             and nascimento <= current_date))
+    and (instagram is null or char_length(instagram) <= 60)
+    and char_length(btrim(categoria)) between 2 and 80
+    and char_length(btrim(ideia)) between 3 and 2000
+    and quantidade between 1 and 999
+    and (tamanho is null or char_length(tamanho) <= 120)
+    and (cor is null or char_length(cor) <= 80)
+    and (personalizacao is null
+         or char_length(personalizacao) <= 300)
+    and char_length(btrim(recebimento)) between 2 and 80
+    and (endereco is null or char_length(endereco) <= 500)
+    and (previsao_data is null
+         or (previsao_data >= date '2020-01-01'
+             and previsao_data <= date '2100-12-31'))
+    and (observacoes is null
+         or char_length(observacoes) <= 2000)
+  );
+
+drop policy if exists "admin le cadastros"
+  on public.matac_cadastros;
+create policy "admin le cadastros"
+  on public.matac_cadastros
+  for select to authenticated
+  using (public.matac_is_admin());
+
+drop policy if exists "admin atualiza cadastros"
+  on public.matac_cadastros;
+create policy "admin atualiza cadastros"
+  on public.matac_cadastros
+  for update to authenticated
+  using (public.matac_is_admin())
+  with check (
+    public.matac_is_admin()
+    and status in ('novo', 'ja_falei', 'arquivado'));
+
+drop policy if exists "admin exclui cadastros"
+  on public.matac_cadastros;
+create policy "admin exclui cadastros"
+  on public.matac_cadastros
+  for delete to authenticated
+  using (public.matac_is_admin());
+
+comment on table public.matac_cadastros is
+  'Cadastros de interesse enviados pelo site da MATAC.3D. '
+  'Visitante so insere; leitura so no painel logado.';</pre>
+          <div class="adm-actions">
+            <button type="button" class="adm-mini" id="cadSqlCopy">Copiar SQL</button>
+            <span class="adm-note">Sem rodar este SQL e testar com o seu login real, o salvamento não funciona no site ao vivo.</span>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -939,6 +1247,78 @@ html.sem-popup body{overflow:auto}
       </div>
     </section>
 
+
+    <!-- ANIVERSARIANTES + MENSAGENS PROGRAMADAS -->
+    <section class="adm-pane" data-adm-pane="aniversariantes" hidden>
+      <div class="adm-cols" style="margin-top:0">
+        <div class="adm-card">
+          <h2>Programação automática</h2>
+          <p class="adm-hint">Cadastre o cliente uma vez: no dia do aniversário, na hora escolhida, a mensagem entra sozinha na fila de programadas, pronta para enviar pelo WhatsApp.</p>
+          <div class="pop-ligado">
+            <div class="txt"><b>Programar aniversários automaticamente</b><span>Desligado, nenhuma mensagem nova de aniversário é programada.</span></div>
+            <button type="button" class="adm-pill done" id="anivAuto" aria-pressed="true">Ligado</button>
+          </div>
+          <div class="adm-form">
+            <div class="adm-field"><label for="anivHorario">Hora da mensagem</label><input id="anivHorario" type="time" value="09:00"></div>
+            <div class="adm-field"><label>Envio automático total</label><span class="aniv-quando" style="justify-self:start">API oficial: não conectada</span></div>
+            <div class="adm-field full"><label for="anivModelo">Mensagem de aniversário (use {nome})</label><textarea id="anivModelo"></textarea></div>
+          </div>
+          <p class="adm-note" style="margin:14px 0 8px">Prévia da mensagem:</p>
+          <p class="aniv-bolha" id="anivModeloPreview"></p>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-green" id="anivSalvarConfig">Salvar programação</button>
+            <span class="adm-note" id="anivConfigStatus" aria-live="polite"></span>
+          </div>
+          <div class="aniv-api">
+            <b>Para enviar 100% automático</b>, sem abrir o WhatsApp, é preciso conectar a API oficial do WhatsApp Business (serviço pago, com número e modelo de mensagem aprovados) a um servidor. Ela ainda não está conectada. Até lá, o painel programa sozinho e, na hora marcada, a mensagem fica pronta aqui: um toque em “Enviar no WhatsApp” abre a conversa do cliente já preenchida — é só conferir e enviar.
+          </div>
+        </div>
+        <div class="adm-card">
+          <h2>Cadastrar cliente</h2>
+          <p class="adm-hint">Nome, WhatsApp e data de nascimento. Fica salvo na sua conta do painel — nada disso aparece no site público.</p>
+          <form class="adm-form" id="anivForm">
+            <div class="adm-field"><label for="anivNome">Nome do cliente</label><input id="anivNome" required autocomplete="off" placeholder="Ex.: Maria Silva"></div>
+            <div class="adm-field"><label for="anivWhats">WhatsApp do cliente</label><input id="anivWhats" required inputmode="tel" autocomplete="off" placeholder="(42) 99999-9999"></div>
+            <div class="adm-field"><label for="anivNascimento">Data de nascimento</label><input id="anivNascimento" required type="date"></div>
+            <div class="adm-field"><label for="anivObs">Último pedido / observação (opcional)</label><input id="anivObs" autocomplete="off" placeholder="Ex.: chaveiro personalizado"></div>
+            <div class="adm-actions" style="grid-column:1/-1;margin-top:2px">
+              <button type="submit" class="btn btn-green">Adicionar cliente</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="adm-bar">
+        <h2>Mensagens programadas</h2>
+        <button type="button" class="adm-mini" id="anivEnviarProxima">Enviar próxima pronta</button>
+      </div>
+      <div class="adm-list" id="anivFila"></div>
+
+      <div class="adm-bar">
+        <h2>Quem faz aniversário</h2>
+        <div class="aniv-filtros" role="group" aria-label="Filtrar aniversariantes">
+          <button type="button" data-aniv-filtro="hoje" aria-pressed="false">Hoje</button>
+          <button type="button" data-aniv-filtro="mes" aria-pressed="true">Este mês</button>
+          <button type="button" data-aniv-filtro="todos" aria-pressed="false">Todos</button>
+        </div>
+      </div>
+      <p class="adm-note" id="anivContagem" style="margin-bottom:12px" aria-live="polite"></p>
+      <ul class="aniv-lista" id="anivLista"></ul>
+
+      <div class="adm-card" style="margin-top:22px">
+        <h2>Programar outra mensagem</h2>
+        <p class="adm-hint">Além do aniversário: escolha o cliente, o dia e a hora. Na hora marcada ela fica pronta na fila acima, para enviar pelo WhatsApp.</p>
+        <form class="adm-form" id="progForm">
+          <div class="adm-field"><label for="progCliente">Cliente</label><select id="progCliente"></select></div>
+          <div class="adm-field"><label for="progQuando">Dia e hora</label><input id="progQuando" required type="datetime-local"></div>
+          <div class="adm-field full"><label for="progMensagem">Mensagem (use {nome} se quiser)</label><textarea id="progMensagem" required placeholder="Ex.: Olá, {nome}! Passando para avisar que sua peça ficou pronta."></textarea></div>
+          <div class="adm-actions" style="grid-column:1/-1;margin-top:2px">
+            <button type="submit" class="btn btn-green">Programar mensagem</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <!-- FEEDBACK -->
     <section class="adm-pane" data-adm-pane="depoimentos" hidden>
       <div class="adm-card">
@@ -968,7 +1348,12 @@ html.sem-popup body{overflow:auto}
         <p class="adm-hint" style="margin-bottom:0">Os prints ficam salvos na sua conta. Para quem visita o site conseguir vê-los, a leitura pública dos feedbacks precisa ser liberada no Supabase uma única vez — sem isso, a área de feedback do site continua mostrando o aviso de “em breve”. O comando abaixo libera só os feedbacks, nada mais do painel.</p>
         <details class="depo-detalhes">
           <summary>Ver o comando para liberar</summary>
-          <pre class="depo-sql" id="depoSql">grant select on public.matac_config to anon;
+          <pre class="depo-sql" id="depoSql">-- MATAC.3D: leitura publica SOMENTE dos feedbacks publicados
+-- (chave = 'depoimentos'). Ja executado no site ao vivo;
+-- pode rodar de novo sem erro.
+alter table public.matac_config enable row level security;
+grant select on public.matac_config to anon;
+drop policy if exists "depoimentos publicos" on public.matac_config;
 create policy "depoimentos publicos"
   on public.matac_config
   for select to anon
@@ -986,7 +1371,7 @@ create policy "depoimentos publicos"
       <div class="adm-cols" style="margin-top:0">
         <div class="adm-card">
           <h2>Pop-up de entrada</h2>
-          <p class="adm-hint">A janela que abre quando a pessoa entra no site. Edite, confira na prévia e salve — vale na hora para quem visitar.</p>
+          <p class="adm-hint">A janela que abre quando a pessoa entra no site. Edite, confira na prévia e salve. Atenção: para o visitante ver o que você salvou, ainda falta rodar uma vez o SQL de leitura pública no fim desta aba e testar com o seu login real — sem isso, o site continua mostrando o pop-up padrão “Oficina em montagem”.</p>
           <div class="pop-ligado">
             <div class="txt"><b>Mostrar o pop-up</b><span>Desligado, o site abre direto, sem janela.</span></div>
             <button type="button" class="adm-pill done" id="popLigado" aria-pressed="true">Ligado</button>
@@ -994,7 +1379,7 @@ create policy "depoimentos publicos"
           <div class="adm-form">
             <div class="adm-field full"><label for="popTitulo">Título (opcional)</label><input id="popTitulo" autocomplete="off" placeholder="Ex.: Oficina aberta!"></div>
             <div class="adm-field full"><label for="popMensagem">Mensagem (opcional)</label><textarea id="popMensagem" placeholder="Texto abaixo da imagem. Deixe vazio para mostrar só a imagem."></textarea></div>
-            <div class="adm-field full"><label for="popAviso">Aviso em destaque (opcional)</label><input id="popAviso" autocomplete="off" placeholder="Ex.: Fechado nos feriados · 25/12 e 01/01"></div>
+            <div class="adm-field full"><label for="popAviso">Aviso em destaque (opcional)</label><input id="popAviso" autocomplete="off" placeholder="Ex.: Aviso importante para quem entra no site"></div>
             <div class="adm-field"><label for="popBotaoTexto">Texto do botão</label><input id="popBotaoTexto" autocomplete="off" placeholder="Seguir @matac.3d"></div>
             <div class="adm-field"><label for="popBotaoUrl">Link do botão</label><input id="popBotaoUrl" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/matac.3d/"></div>
             <div class="adm-field"><label for="popInicio">Começa em (opcional)</label><input id="popInicio" type="date"></div>
@@ -1030,17 +1415,20 @@ create policy "depoimentos publicos"
       </div>
       <div class="adm-card" style="margin-top:22px">
         <h2>Último passo, uma vez só</h2>
-        <p class="adm-hint" style="margin-bottom:0">O pop-up fica salvo na sua conta. Para quem visita o site conseguir lê-lo, a leitura pública do pop-up precisa ser liberada no Supabase uma única vez — sem isso, o site continua mostrando o pop-up padrão. O comando abaixo libera só o pop-up, nada mais do painel.</p>
-        <details class="depo-detalhes">
+        <p class="adm-hint" style="margin-bottom:0">O pop-up fica salvo na sua conta, mas o visitante só consegue lê-lo depois que a leitura pública for liberada no Supabase, uma única vez, com o SQL abaixo (ele libera só a configuração do pop-up, nada mais do painel, e pode ser rodado de novo sem erro). Enquanto esse SQL não for rodado — e o salvamento não for testado com o seu login real — o site continua mostrando o pop-up padrão “Oficina em montagem”, mesmo que você salve alterações aqui.</p>
+        <details class="depo-detalhes" open>
           <summary>Ver o comando para liberar</summary>
-          <pre class="depo-sql" id="popSql">grant select on public.matac_config to anon;
-create policy "popup publico"
-  on public.matac_config
-  for select to anon
-  using (chave = 'popup');</pre>
+          <pre class="depo-sql" id="popSql">-- MATAC.3D: leitura publica SOMENTE da configuracao do pop-up
+-- (chave = 'popup'). Nao libera pedidos, feedbacks nem cadastros.
+-- Pode rodar de novo sem erro.
+alter table public.matac_config enable row level security;
+grant select on public.matac_config to anon;
+drop policy if exists "popup publico" on public.matac_config;
+create policy "popup publico" on public.matac_config
+  for select to anon using (chave = 'popup');</pre>
           <div class="adm-actions">
             <button type="button" class="adm-mini" id="popSqlCopy">Copiar comando</button>
-            <span class="adm-note">Cole no SQL Editor do Supabase e execute uma vez.</span>
+            <span class="adm-note">Cole no SQL Editor do Supabase e execute uma vez. Depois, salve o pop-up aqui com o seu login e confira o site como visitante.</span>
           </div>
         </details>
       </div>
@@ -1214,6 +1602,12 @@ create policy "popup publico"
             btn.textContent = feito ? "Feito" : "Pendente";
           });
         }
+        if(linha.chave === "aniversariantes" && linha.valor && typeof linha.valor === "object"){
+          aniv = anivSanitizar(linha.valor);
+          preencherAnivConfig();
+          if(gerarProgramadasAniversario()) salvarAnivSilencioso();
+          renderAniv();
+        }
         if(linha.chave === "depoimentos" && Array.isArray(linha.valor)){
           depoimentos = linha.valor.filter(function(d){ return d && typeof d.img === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.img); });
           renderDepoimentos();
@@ -1229,10 +1623,18 @@ create policy "popup publico"
           document.getElementById("admStatStatus").textContent = linha.valor;
         }
       });
-    }).catch(function(){ /* config e complementar; pedidos avisam se falhar */ });
+      configAnivPronta = true;
+      renderCadastros();
+    }).catch(function(){
+      /* sem a config carregada, nao mexer nos aniversariantes
+         para nao sobrescrever a lista salva */
+      configAnivPronta = false;
+      renderCadastros();
+    });
   }
   function carregarDados(){
     carregarConfig();
+    carregarCadastros(false);
     return carregarPedidos();
   }
   function entrarComSessaoSalva(){
@@ -1404,6 +1806,13 @@ create policy "popup publico"
     limparSessao();
     pedidos = [];
     renderPedidos();
+    cadastros = [];
+    cadastrosErro = false;
+    configAnivPronta = false;
+    renderCadastros();
+    aniv = anivPadrao();
+    preencherAnivConfig();
+    renderAniv();
     mostrarLogin("Você saiu do painel.");
     if(token) sbFetch("/auth/v1/logout", { method: "POST" }, token).catch(function(){});
   });
@@ -1478,6 +1887,9 @@ create policy "popup publico"
     });
   }
   var pedidos = [];
+  var cadastros = [];
+  var cadastrosErro = false;
+  var configAnivPronta = false;
   var lista = document.getElementById("admOrderList");
   var filtro = document.getElementById("admFilter");
   var STATUS = ["Orçamento","Aprovado","Produzindo","Entregue","Cancelado"];
@@ -1723,6 +2135,561 @@ create policy "popup publico"
     window.open("https://wa.me/" + d + "?text=" + encodeURIComponent(montarMsg()), "_blank", "noopener");
   });
 
+
+  /* ===== aniversariantes + mensagens programadas =====
+     Clientes e fila ficam na config do Supabase (chave "aniversariantes"),
+     na conta do admin. O painel programa a mensagem de aniversario
+     sozinho; na hora marcada ela fica "pronta" e o envio abre o WhatsApp
+     do cliente ja preenchido. Envio sem abrir o WhatsApp exige a API
+     oficial (paga) conectada a um servidor -- ainda nao conectada. */
+  var ANIV_MODELO_PADRAO = "Olá, {nome}! Feliz aniversário! A MATAC.3D deseja um dia incrível para você. Obrigado por fazer parte da nossa história.";
+  function anivPadrao(){
+    return { clientes: [], agendamentos: [], modelo: ANIV_MODELO_PADRAO, automatico: true, horario: "09:00" };
+  }
+  var aniv = anivPadrao();
+  var anivFiltro = "mes";
+  function anivSanitizar(v){
+    var d = anivPadrao();
+    if(Array.isArray(v.clientes)) d.clientes = v.clientes.filter(function(c){
+      return c && c.nome && /^\d{4}-\d{2}-\d{2}$/.test(String(c.nascimento || ""));
+    }).map(function(c){
+      return { id: String(c.id || anivId()), nome: String(c.nome), whats: String(c.whats || ""),
+        nascimento: String(c.nascimento), obs: String(c.obs || "") };
+    });
+    if(Array.isArray(v.agendamentos)) d.agendamentos = v.agendamentos.filter(function(g){
+      return g && g.quando && g.mensagem;
+    }).map(function(g){
+      return { id: String(g.id || anivId()), clienteId: String(g.clienteId || ""), nome: String(g.nome || ""),
+        whats: String(g.whats || ""), quando: String(g.quando), mensagem: String(g.mensagem),
+        origem: g.origem === "aniversario" ? "aniversario" : "manual",
+        status: ["agendada","enviada","cancelada"].indexOf(g.status) >= 0 ? g.status : "agendada",
+        chave: String(g.chave || "") };
+    });
+    if(typeof v.modelo === "string" && v.modelo.trim()) d.modelo = v.modelo;
+    if(typeof v.automatico === "boolean") d.automatico = v.automatico;
+    if(/^\d{2}:\d{2}$/.test(String(v.horario || ""))) d.horario = v.horario;
+    return d;
+  }
+  function anivId(){ return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function primeiroNome(nome){ return String(nome || "").trim().split(/\s+/)[0] || ""; }
+  function aplicarModelo(texto, nome){
+    return String(texto || "").split("{nome}").join(primeiroNome(nome));
+  }
+  function dataAniversario(cliente, ano){
+    var p = cliente.nascimento.split("-");
+    var mes = Number(p[1]) - 1, dia = Number(p[2]);
+    var d = new Date(ano, mes, dia);
+    if(d.getMonth() !== mes) d = new Date(ano, mes + 1, 0); /* 29/02 em ano sem bissexto: 28/02 */
+    return d;
+  }
+  function proximoAniversario(cliente){
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var d = dataAniversario(cliente, hoje.getFullYear());
+    if(d < hoje) d = dataAniversario(cliente, hoje.getFullYear() + 1);
+    return d;
+  }
+  function diasAte(data){
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    return Math.round((data - hoje) / 86400000);
+  }
+  function quandoAniversario(cliente){
+    var partes = aniv.horario.split(":");
+    var d = proximoAniversario(cliente);
+    d.setHours(Number(partes[0]) || 9, Number(partes[1]) || 0, 0, 0);
+    return d;
+  }
+  function gerarProgramadasAniversario(){
+    /* limpa historico antigo finalizado */
+    var limite = Date.now() - 90 * 86400000;
+    var antes = aniv.agendamentos.length;
+    aniv.agendamentos = aniv.agendamentos.filter(function(g){
+      return g.status === "agendada" || new Date(g.quando).getTime() >= limite;
+    });
+    var mudou = aniv.agendamentos.length !== antes;
+    if(!aniv.automatico) return mudou;
+    aniv.clientes.forEach(function(c){
+      if(!digitos(c.whats)) return;
+      var quando = quandoAniversario(c);
+      if(diasAte(quando) > 45) return; /* programa com ate 45 dias de antecedencia */
+      var chave = "aniv-" + c.id + "-" + quando.getFullYear();
+      var existe = aniv.agendamentos.some(function(g){ return g.chave === chave; });
+      if(existe) return;
+      aniv.agendamentos.push({
+        id: anivId(), clienteId: c.id, nome: c.nome, whats: c.whats,
+        quando: quando.toISOString(), mensagem: aplicarModelo(aniv.modelo, c.nome),
+        origem: "aniversario", status: "agendada", chave: chave
+      });
+      mudou = true;
+    });
+    return mudou;
+  }
+  function salvarAnivSilencioso(){
+    salvarConfig("aniversariantes", aniv, "Aniversariantes e mensagens programadas do painel")
+      .catch(function(){ /* a fila continua na tela; proxima acao tenta salvar de novo */ });
+  }
+  function salvarAniv(snapshot, sucesso){
+    return salvarConfig("aniversariantes", aniv, "Aniversariantes e mensagens programadas do painel")
+      .then(function(){ renderAniv(); if(sucesso) avisar(sucesso); })
+      .catch(function(err){
+        if(snapshot) aniv = snapshot;
+        preencherAnivConfig(); renderAniv();
+        avisar("Não consegui salvar: " + erroAmigavel(err));
+      });
+  }
+  function anivSnapshot(){ return JSON.parse(JSON.stringify(aniv)); }
+  function statusFila(g){
+    if(g.status === "enviada") return { rotulo: "Enviada", classe: "fim" };
+    if(g.status === "cancelada") return { rotulo: "Cancelada", classe: "fim" };
+    if(new Date(g.quando).getTime() <= Date.now()) return { rotulo: "Pronta para enviar", classe: "pronta" };
+    return { rotulo: "Programada", classe: "" };
+  }
+  function fmtQuando(iso){
+    var d = new Date(iso);
+    return d.toLocaleDateString("pt-BR") + " às " +
+      d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function preencherAnivConfig(){
+    var btn = document.getElementById("anivAuto");
+    btn.classList.toggle("done", !!aniv.automatico);
+    btn.setAttribute("aria-pressed", aniv.automatico ? "true" : "false");
+    btn.textContent = aniv.automatico ? "Ligado" : "Desligado";
+    document.getElementById("anivHorario").value = aniv.horario;
+    document.getElementById("anivModelo").value = aniv.modelo;
+    atualizarPreviaModelo();
+  }
+  function atualizarPreviaModelo(){
+    var nome = aniv.clientes.length ? aniv.clientes[0].nome : "Maria";
+    document.getElementById("anivModeloPreview").textContent =
+      aplicarModelo(document.getElementById("anivModelo").value || ANIV_MODELO_PADRAO, nome);
+  }
+  function renderAniv(){
+    /* selo na aba: quantas estao prontas para enviar */
+    var prontas = aniv.agendamentos.filter(function(g){ return statusFila(g).classe === "pronta"; });
+    var selo = document.getElementById("admAnivCount");
+    selo.hidden = !prontas.length;
+    selo.textContent = prontas.length;
+    document.getElementById("anivEnviarProxima").disabled = !prontas.length;
+
+    /* fila de mensagens programadas */
+    var fila = aniv.agendamentos.slice().sort(function(x, y){
+      var fx = statusFila(x).classe === "fim" ? 1 : 0;
+      var fy = statusFila(y).classe === "fim" ? 1 : 0;
+      if(fx !== fy) return fx - fy;
+      return new Date(x.quando) - new Date(y.quando);
+    });
+    var filaEl = document.getElementById("anivFila");
+    if(!fila.length){
+      filaEl.innerHTML = '<div class="adm-empty"><b>Nenhuma mensagem programada</b>' +
+        (aniv.clientes.length
+          ? "Quando um aniversário estiver chegando, a mensagem aparece aqui sozinha. Você também pode programar outra mensagem abaixo."
+          : "Cadastre o primeiro cliente acima e a mensagem de aniversário dele é programada sozinha.") + '</div>';
+    } else {
+      filaEl.innerHTML = fila.map(function(g){
+        var st = statusFila(g);
+        var wa = digitos(g.whats);
+        var origem = g.origem === "aniversario" ? "Aniversário · automático" : "Programada por você";
+        var acoes = "";
+        if(g.status === "agendada"){
+          if(wa) acoes += '<a class="adm-mini" href="https://wa.me/' + wa + '?text=' +
+            encodeURIComponent(g.mensagem) + '" target="_blank" rel="noopener">Enviar no WhatsApp</a>';
+          acoes += '<button type="button" class="adm-mini" data-fila-enviada="' + esc(g.id) + '">Marcar enviada</button>' +
+            '<button type="button" class="adm-mini danger" data-fila-cancelar="' + esc(g.id) + '">Cancelar</button>';
+        }
+        return '<article class="fila-item ' + st.classe + '"><div class="fila-head"><b>' + esc(g.nome) + '</b>' +
+          '<span class="fila-status">' + st.rotulo + '</span></div>' +
+          '<p class="fila-meta">' + esc(origem) + ' · ' + esc(fmtQuando(g.quando)) +
+          (g.whats ? ' · ' + esc(g.whats) : '') + '</p>' +
+          '<p class="aniv-bolha fila-msg">' + esc(g.mensagem) + '</p>' +
+          (acoes ? '<div class="fila-acoes">' + acoes + '</div>' : '') + '</article>';
+      }).join("");
+      filaEl.querySelectorAll("[data-fila-enviada]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var snap = anivSnapshot();
+          var g = aniv.agendamentos.filter(function(x){ return x.id === btn.getAttribute("data-fila-enviada"); })[0];
+          if(!g) return;
+          g.status = "enviada";
+          salvarAniv(snap, "Mensagem marcada como enviada.");
+        });
+      });
+      filaEl.querySelectorAll("[data-fila-cancelar]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(!btn.classList.contains("confirm")){
+            btn.classList.add("confirm"); btn.textContent = "Confirmar cancelamento?";
+            setTimeout(function(){ btn.classList.remove("confirm"); btn.textContent = "Cancelar"; }, 3000);
+            return;
+          }
+          var snap = anivSnapshot();
+          var g = aniv.agendamentos.filter(function(x){ return x.id === btn.getAttribute("data-fila-cancelar"); })[0];
+          if(!g) return;
+          g.status = "cancelada";
+          salvarAniv(snap, "Mensagem cancelada.");
+        });
+      });
+    }
+
+    /* lista de aniversariantes */
+    var ordenados = aniv.clientes.slice().sort(function(x, y){
+      return proximoAniversario(x) - proximoAniversario(y);
+    });
+    var mesAtual = new Date().getMonth();
+    var visiveis = ordenados.filter(function(c){
+      if(anivFiltro === "hoje") return diasAte(proximoAniversario(c)) === 0;
+      if(anivFiltro === "mes") return Number(c.nascimento.split("-")[1]) - 1 === mesAtual;
+      return true;
+    });
+    var contagem = document.getElementById("anivContagem");
+    contagem.textContent = !aniv.clientes.length ? ""
+      : anivFiltro === "hoje"
+        ? visiveis.length + (visiveis.length === 1 ? " cliente faz aniversário hoje." : " clientes fazem aniversário hoje.")
+        : anivFiltro === "mes"
+          ? visiveis.length + (visiveis.length === 1 ? " cliente faz aniversário este mês." : " clientes fazem aniversário este mês.")
+          : aniv.clientes.length + (aniv.clientes.length === 1 ? " cliente cadastrado." : " clientes cadastrados.");
+    var listaEl = document.getElementById("anivLista");
+    if(!visiveis.length){
+      listaEl.innerHTML = '<li class="adm-empty"><b>' +
+        (aniv.clientes.length ? "Ninguém neste filtro" : "Nenhum cliente ainda") + '</b>' +
+        (aniv.clientes.length
+          ? "Troque o filtro para ver os outros clientes."
+          : "Cadastre o primeiro cliente acima para o painel avisar do aniversário.") + '</li>';
+    } else {
+      listaEl.innerHTML = visiveis.map(function(c){
+        var prox = proximoAniversario(c);
+        var dias = diasAte(prox);
+        var rotulo = dias === 0 ? "Hoje" : dias === 1 ? "Amanhã" : "Em " + dias + " dias";
+        var data = prox.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+        var wa = digitos(c.whats);
+        var sub = [data, c.obs, c.whats].filter(Boolean).join(" · ");
+        return '<li class="aniv-item' + (dias === 0 ? " hoje" : "") + '">' +
+          '<span class="aniv-avatar" aria-hidden="true">' + esc((primeiroNome(c.nome) || "?").charAt(0).toUpperCase()) + '</span>' +
+          '<div><b>' + esc(c.nome) + '</b><span class="aniv-sub">' + esc(sub) + '</span></div>' +
+          '<span class="aniv-quando' + (dias === 0 ? " hoje" : "") + '">' + rotulo + '</span>' +
+          '<div class="aniv-acoes">' +
+          (wa ? '<a class="adm-mini" href="https://wa.me/' + wa + '?text=' +
+            encodeURIComponent(aplicarModelo(aniv.modelo, c.nome)) +
+            '" target="_blank" rel="noopener">Parabenizar no WhatsApp</a>' : '') +
+          '<button type="button" class="adm-mini danger" data-aniv-excluir="' + esc(c.id) + '">Excluir cliente</button>' +
+          '</div></li>';
+      }).join("");
+      listaEl.querySelectorAll("[data-aniv-excluir]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(!btn.classList.contains("confirm")){
+            btn.classList.add("confirm"); btn.textContent = "Confirmar exclusão?";
+            setTimeout(function(){ btn.classList.remove("confirm"); btn.textContent = "Excluir cliente"; }, 3000);
+            return;
+          }
+          var snap = anivSnapshot();
+          var id = btn.getAttribute("data-aniv-excluir");
+          aniv.clientes = aniv.clientes.filter(function(c){ return c.id !== id; });
+          aniv.agendamentos.forEach(function(g){
+            if(g.clienteId === id && g.status === "agendada" && g.origem === "aniversario") g.status = "cancelada";
+          });
+          salvarAniv(snap, "Cliente excluído.");
+        });
+      });
+    }
+
+    /* seletor da programacao manual */
+    var sel = document.getElementById("progCliente");
+    var atual = sel.value;
+    sel.innerHTML = aniv.clientes.length
+      ? ordenados.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.nome) + '</option>'; }).join("")
+      : '<option value="">Cadastre um cliente primeiro</option>';
+    if(atual && aniv.clientes.some(function(c){ return c.id === atual; })) sel.value = atual;
+  }
+  document.querySelectorAll("[data-aniv-filtro]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      anivFiltro = btn.getAttribute("data-aniv-filtro");
+      document.querySelectorAll("[data-aniv-filtro]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderAniv();
+    });
+  });
+  document.getElementById("anivAuto").addEventListener("click", function(){
+    aniv.automatico = !aniv.automatico;
+    preencherAnivConfig();
+    document.getElementById("anivConfigStatus").textContent = "Toque em “Salvar programação” para valer.";
+  });
+  document.getElementById("anivModelo").addEventListener("input", atualizarPreviaModelo);
+  document.getElementById("anivSalvarConfig").addEventListener("click", function(){
+    var snap = anivSnapshot();
+    aniv.horario = document.getElementById("anivHorario").value || "09:00";
+    aniv.modelo = document.getElementById("anivModelo").value.trim() || ANIV_MODELO_PADRAO;
+    /* mensagens automaticas ainda nao enviadas acompanham o novo modelo/hora */
+    aniv.agendamentos.forEach(function(g){
+      if(g.origem !== "aniversario" || g.status !== "agendada") return;
+      var c = aniv.clientes.filter(function(x){ return x.id === g.clienteId; })[0];
+      if(!c) return;
+      g.mensagem = aplicarModelo(aniv.modelo, c.nome);
+      var d = new Date(g.quando);
+      var partes = aniv.horario.split(":");
+      d.setHours(Number(partes[0]) || 9, Number(partes[1]) || 0, 0, 0);
+      g.quando = d.toISOString();
+    });
+    gerarProgramadasAniversario();
+    document.getElementById("anivConfigStatus").textContent = "";
+    salvarAniv(snap, aniv.automatico
+      ? "Programação salva. Aniversários entram na fila sozinhos."
+      : "Programação salva. Automático desligado.");
+  });
+  document.getElementById("anivForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = document.getElementById("anivNome").value.trim();
+    var whats = document.getElementById("anivWhats").value.trim();
+    var nascimento = document.getElementById("anivNascimento").value;
+    if(!nome || !nascimento){ avisar("Preencha nome e data de nascimento."); return; }
+    if(digitos(whats).length < 12){ avisar("Confira o WhatsApp do cliente, com DDD."); return; }
+    var snap = anivSnapshot();
+    aniv.clientes.push({
+      id: anivId(), nome: nome, whats: whats, nascimento: nascimento,
+      obs: document.getElementById("anivObs").value.trim()
+    });
+    gerarProgramadasAniversario();
+    e.target.reset();
+    salvarAniv(snap, "Cliente cadastrado. O aniversário já está programado.");
+  });
+  document.getElementById("progForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = aniv.clientes.filter(function(x){ return x.id === document.getElementById("progCliente").value; })[0];
+    if(!c){ avisar("Cadastre um cliente primeiro."); return; }
+    var quandoValor = document.getElementById("progQuando").value;
+    var mensagem = document.getElementById("progMensagem").value.trim();
+    if(!quandoValor || !mensagem){ avisar("Escolha o dia, a hora e a mensagem."); return; }
+    var snap = anivSnapshot();
+    aniv.agendamentos.push({
+      id: anivId(), clienteId: c.id, nome: c.nome, whats: c.whats,
+      quando: new Date(quandoValor).toISOString(),
+      mensagem: aplicarModelo(mensagem, c.nome),
+      origem: "manual", status: "agendada", chave: ""
+    });
+    e.target.reset();
+    salvarAniv(snap, "Mensagem programada para " + primeiroNome(c.nome) + ".");
+  });
+  document.getElementById("anivEnviarProxima").addEventListener("click", function(){
+    var prontas = aniv.agendamentos.filter(function(g){
+      return statusFila(g).classe === "pronta" && digitos(g.whats);
+    }).sort(function(x, y){ return new Date(x.quando) - new Date(y.quando); });
+    if(!prontas.length){ avisar("Nenhuma mensagem pronta agora."); return; }
+    var g = prontas[0];
+    window.open("https://wa.me/" + digitos(g.whats) + "?text=" + encodeURIComponent(g.mensagem), "_blank", "noopener");
+    avisar("Confira e envie no WhatsApp. Depois marque como enviada aqui.");
+  });
+  preencherAnivConfig();
+  renderAniv();
+  /* com o painel aberto, a fila vira "pronta" sozinha na hora marcada */
+  setInterval(function(){
+    if(view.hidden) return;
+    if(gerarProgramadasAniversario() && sessao) salvarAnivSilencioso();
+    renderAniv();
+  }, 60000);
+
+  /* ===== cadastros do site (tabela matac_cadastros) =====
+     Visitante so insere pela pagina de cadastro; aqui, logado, da para
+     ler, buscar, filtrar, mudar status, chamar no WhatsApp, aproveitar
+     nos aniversariantes e excluir. Sem a tabela criada (SQL no fim da
+     aba), a lista mostra o erro em vez de fingir que esta vazia. */
+  var CAD_STATUS = { novo: "Novo", ja_falei: "Já falei", arquivado: "Arquivado" };
+  var cadListaEl = document.getElementById("cadLista");
+  function cadDataBR(iso){
+    if(!iso) return "";
+    var p = String(iso).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso);
+  }
+  function cadQuando(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d)) return "";
+    return d.toLocaleDateString("pt-BR") + " às " +
+      d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function cadSemAcento(s){
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function cadJaAniversariante(c){
+    var wa = digitos(c.whatsapp);
+    return aniv.clientes.some(function(x){
+      return (wa && digitos(x.whats) === wa) ||
+        (cadSemAcento(x.nome) === cadSemAcento(c.nome) && x.nascimento === c.nascimento);
+    });
+  }
+  function carregarCadastros(avisarErro){
+    return sbApi("/rest/v1/matac_cadastros?select=*&order=created_at.desc&limit=500")
+      .then(function(linhas){
+        cadastrosErro = false;
+        cadastros = Array.isArray(linhas) ? linhas : [];
+        renderCadastros();
+        if(avisarErro) avisar(cadastros.length === 1 ? "1 cadastro na lista." : cadastros.length + " cadastros na lista.");
+      }).catch(function(err){
+        cadastrosErro = true;
+        renderCadastros();
+        if(avisarErro) avisar("Não consegui carregar os cadastros: " + erroAmigavel(err));
+      });
+  }
+  function renderCadastros(){
+    if(!cadListaEl) return;
+    var novos = cadastros.filter(function(c){ return c.status === "novo"; }).length;
+    var selo = document.getElementById("admCadCount");
+    selo.hidden = !novos;
+    selo.textContent = novos;
+    var busca = cadSemAcento(document.getElementById("cadBusca").value.trim());
+    var buscaDigitos = busca.replace(/\D/g, "");
+    var filtroStatus = document.getElementById("cadFiltro").value;
+    var visiveis = cadastros.filter(function(c){
+      if(filtroStatus && c.status !== filtroStatus) return false;
+      if(!busca) return true;
+      return cadSemAcento(c.nome).indexOf(busca) !== -1 ||
+        cadSemAcento(c.cidade_uf).indexOf(busca) !== -1 ||
+        (buscaDigitos && String(c.whatsapp || "").replace(/\D/g, "").indexOf(buscaDigitos) !== -1);
+    });
+    document.getElementById("cadContagem").textContent = cadastrosErro ? ""
+      : cadastros.length + (cadastros.length === 1 ? " cadastro recebido" : " cadastros recebidos") +
+        " · " + novos + (novos === 1 ? " novo" : " novos") +
+        (visiveis.length !== cadastros.length ? " · mostrando " + visiveis.length : "");
+    if(cadastrosErro){
+      cadListaEl.innerHTML = '<div class="adm-empty"><b>Não consegui carregar os cadastros</b>' +
+        'Se a tabela ainda não foi criada, rode o SQL de configuração no fim desta aba e toque em “Atualizar lista”. Nada foi apagado.</div>';
+      return;
+    }
+    if(!visiveis.length){
+      cadListaEl.innerHTML = '<div class="adm-empty"><b>' +
+        (cadastros.length ? "Nada nesta busca/filtro" : "Nenhum cadastro ainda") + '</b>' +
+        (cadastros.length ? "Limpe a busca ou troque o filtro para ver os outros cadastros."
+          : "Quando alguém enviar o cadastro pelo site, ele aparece aqui, do mais novo para o mais antigo.") + '</div>';
+      return;
+    }
+    cadListaEl.innerHTML = visiveis.map(function(c){
+      var status = CAD_STATUS[c.status] ? c.status : "novo";
+      var meta = [cadQuando(c.created_at), c.cidade_uf, c.categoria,
+        c.quantidade ? c.quantidade + (Number(c.quantidade) === 1 ? " peça" : " peças") : ""]
+        .filter(Boolean).join(" · ");
+      var contato = [c.whatsapp, c.email, c.instagram].filter(Boolean).join(" · ");
+      var wa = digitos(c.whatsapp);
+      var msgWa = encodeURIComponent("Olá, " + primeiroNome(c.nome) +
+        "! Aqui é da MATAC.3D. Vi seu cadastro e sua ideia registrada no site. " +
+        "A oficina ainda está em preparação, mas já guardei seu interesse para quando abrir.");
+      var opcoes = Object.keys(CAD_STATUS).map(function(s){
+        return '<option value="' + s + '"' + (s === status ? " selected" : "") + '>' + CAD_STATUS[s] + '</option>';
+      }).join("");
+      var insta = String(c.instagram || "").replace(/^@/, "");
+      var instaHtml = insta && /^[A-Za-z0-9._]{1,30}$/.test(insta)
+        ? '<a href="https://www.instagram.com/' + esc(insta) + '/" target="_blank" rel="noopener">@' + esc(insta) + '</a>'
+        : esc(c.instagram || "—");
+      var linhas = [
+        ["Nome", esc(c.nome || "—")],
+        ["WhatsApp", esc(c.whatsapp || "—")],
+        ["E-mail", esc(c.email || "—")],
+        ["Cidade / UF", esc(c.cidade_uf || "—")],
+        ["Nascimento", esc(cadDataBR(c.nascimento) || "—")],
+        ["Instagram", instaHtml],
+        ["Mensagens", c.autoriza_mensagens ? "Autorizou abertura, aniversário e novidades" : "Não autorizou mensagens programadas"],
+        ["Categoria", esc(c.categoria || "—")],
+        ["Ideia", esc(c.ideia || "—")],
+        ["Quantidade", esc(c.quantidade == null ? "—" : c.quantidade)],
+        ["Tamanho / medidas", esc(c.tamanho || "—")],
+        ["Cor desejada", esc(c.cor || "—")],
+        ["Personalização", esc(c.personalizacao || "—")],
+        ["Preferência de recebimento", esc(c.recebimento || "—")],
+        ["Endereço", esc(c.endereco || "—")],
+        ["Data em mente (sem compromisso)", esc(cadDataBR(c.previsao_data) || "—")],
+        ["Observações", esc(c.observacoes || "—")],
+        ["Status", CAD_STATUS[status]],
+        ["Recebido em", esc(cadQuando(c.created_at) || "—")],
+        ["Origem", esc(c.origem || "site")]
+      ];
+      var anivHtml = "";
+      if(c.nascimento && c.autoriza_mensagens){
+        if(!configAnivPronta){
+          anivHtml = '<button type="button" class="adm-mini" disabled>Carregando aniversariantes…</button>';
+        } else if(cadJaAniversariante(c)){
+          anivHtml = '<button type="button" class="adm-mini" disabled>Já está nos aniversariantes</button>';
+        } else {
+          anivHtml = '<button type="button" class="adm-mini" data-cad-aniv="' + esc(c.id) + '">Adicionar aos aniversariantes</button>';
+        }
+      } else if(c.nascimento && !c.autoriza_mensagens){
+        anivHtml = '<span class="cad-nota">Não autorizou mensagens — fora dos aniversariantes.</span>';
+      } else if(!c.nascimento && c.autoriza_mensagens){
+        anivHtml = '<span class="cad-nota">Sem data de nascimento — não entra nos aniversariantes.</span>';
+      }
+      return '<article class="adm-order"><div class="adm-order-head"><b>' + esc(c.nome || "Sem nome") + '</b>' +
+        '<span class="cad-status ' + status + '">' + CAD_STATUS[status] + '</span></div>' +
+        '<p class="meta">' + esc(meta) + '</p>' +
+        (contato ? '<p class="meta">' + esc(contato) + '</p>' : '') +
+        (c.ideia ? '<p class="obs">' + esc(c.ideia) + '</p>' : '') +
+        '<div class="adm-order-foot">' +
+        '<select data-cad-status="' + esc(c.id) + '" aria-label="Status do cadastro de ' + esc(c.nome || "") + '">' + opcoes + '</select>' +
+        (wa ? '<a class="adm-mini" href="https://wa.me/' + wa + '?text=' + msgWa + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>' : '') +
+        anivHtml +
+        '<button type="button" class="adm-mini danger" data-cad-excluir="' + esc(c.id) + '">Excluir</button></div>' +
+        '<details class="cad-detalhes"><summary>Ver detalhes completos</summary><dl class="cad-dl">' +
+        linhas.map(function(l){ return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join("") +
+        '</dl></details></article>';
+    }).join("");
+  }
+  document.getElementById("cadBusca").addEventListener("input", renderCadastros);
+  document.getElementById("cadFiltro").addEventListener("change", renderCadastros);
+  document.getElementById("cadAtualizar").addEventListener("click", function(){ carregarCadastros(true); });
+  document.getElementById("cadSqlCopy").addEventListener("click", function(){
+    copiar(document.getElementById("cadSql").textContent.trim(), "SQL copiado.");
+  });
+  cadListaEl.addEventListener("change", function(e){
+    var sel = e.target.closest("[data-cad-status]");
+    if(!sel) return;
+    var c = cadastros.filter(function(x){ return String(x.id) === sel.getAttribute("data-cad-status"); })[0];
+    if(!c) return;
+    var anterior = c.status;
+    c.status = sel.value;
+    sel.disabled = true;
+    sbApi("/rest/v1/matac_cadastros?id=eq." + encodeURIComponent(c.id), {
+      method: "PATCH", prefer: "return=minimal",
+      body: { status: c.status, updated_at: new Date().toISOString() }
+    }).then(function(){
+      renderCadastros(); avisar("Status do cadastro atualizado e salvo.");
+    }).catch(function(err){
+      c.status = anterior;
+      renderCadastros();
+      avisar("Não consegui salvar o status: " + erroAmigavel(err));
+    });
+  });
+  cadListaEl.addEventListener("click", function(e){
+    var btnAniv = e.target.closest("[data-cad-aniv]");
+    if(btnAniv){
+      var c = cadastros.filter(function(x){ return String(x.id) === btnAniv.getAttribute("data-cad-aniv"); })[0];
+      if(!c || !c.nascimento || !c.autoriza_mensagens) return;
+      if(!configAnivPronta){ avisar("Aguarde carregar os aniversariantes e tente de novo."); return; }
+      if(cadJaAniversariante(c)){ renderCadastros(); avisar(primeiroNome(c.nome) + " já está nos aniversariantes."); return; }
+      var snap = anivSnapshot();
+      aniv.clientes.push({
+        id: anivId(), nome: c.nome, whats: c.whatsapp, nascimento: c.nascimento,
+        obs: ("Cadastro do site" + (c.categoria ? " · " + c.categoria : "")).slice(0, 120)
+      });
+      gerarProgramadasAniversario();
+      btnAniv.disabled = true; btnAniv.textContent = "Adicionando…";
+      salvarAniv(snap, primeiroNome(c.nome) + " entrou nos aniversariantes, sem recadastro.")
+        .then(function(){ renderCadastros(); });
+      return;
+    }
+    var btn = e.target.closest("[data-cad-excluir]");
+    if(!btn) return;
+    if(!btn.classList.contains("confirm")){
+      btn.classList.add("confirm"); btn.textContent = "Confirmar exclusão?";
+      setTimeout(function(){ btn.classList.remove("confirm"); btn.textContent = "Excluir"; }, 3000);
+      return;
+    }
+    var alvo = cadastros.filter(function(x){ return String(x.id) === btn.getAttribute("data-cad-excluir"); })[0];
+    if(!alvo) return;
+    btn.disabled = true; btn.textContent = "Excluindo…";
+    sbApi("/rest/v1/matac_cadastros?id=eq." + encodeURIComponent(alvo.id), {
+      method: "DELETE", prefer: "return=minimal"
+    }).then(function(){
+      cadastros = cadastros.filter(function(x){ return x.id !== alvo.id; });
+      renderCadastros(); avisar("Cadastro excluído.");
+    }).catch(function(err){
+      renderCadastros();
+      avisar("Não consegui excluir: " + erroAmigavel(err));
+    });
+  });
+  renderCadastros();
+
   /* depoimentos: prints enviados pelo painel, salvos na config do Supabase.
      A pagina principal le a mesma chave e mostra os prints na area de depoimentos. */
   var depoimentos = [];
@@ -1955,7 +2922,7 @@ create policy "popup publico"
      janela do jeito que estiver salva; sem nada salvo, vale o padrao. */
   var POP_PADRAO = {
     ligado: true, titulo: "", mensagem: "",
-    aviso: "Fechado nos feriados \u00b7 25/12 e 01/01",
+    aviso: (function(){var d=new Date();return (d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>20270101 ? "" : "Fechado nos feriados \u00b7 25/12 e 01/01";})(),
     botaoTexto: "Seguir @matac.3d",
     botaoUrl: "https://www.instagram.com/matac.3d/",
     imagem: "", inicio: "", fim: ""
