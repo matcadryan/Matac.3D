@@ -519,6 +519,27 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   color:#b9f6cd;background:var(--green-soft);border:1px solid var(--line2);
   padding:5px 10px;border-radius:999px;white-space:nowrap;
 }
+/* fotos ilustrativas de cada nicho: 1 grande + 2 menores */
+.cat-fotos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.cat-fotos img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  border:1px solid var(--line);border-radius:12px;background:#0a0f0b;
+}
+.cat-fotos .foto-principal{grid-column:1/-1;aspect-ratio:3/2}
+.cat-fotos .foto-menor{aspect-ratio:4/3}
+.nicho:hover .cat-fotos img{border-color:var(--line2)}
+.cat-fotos .foto-selo{
+  position:absolute;top:8px;left:8px;z-index:1;
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#b9f6cd;background:rgba(4,14,7,.85);border:1px solid var(--line2);
+  padding:4px 9px;border-radius:999px;pointer-events:none;
+}
+.cat-fotos-nota{color:var(--muted);font-size:14.5px;margin-top:14px}
+@media(max-width:480px){
+  .cat-fotos{gap:5px;margin-bottom:12px}
+  .cat-fotos img{border-radius:9px}
+  .cat-fotos .foto-selo{top:6px;left:6px;font-size:9.5px;padding:3px 7px}
+}
 /* subtítulo em balão enfeitado, em cima do título */
 .cat-balao{
   position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;
@@ -621,60 +642,115 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
       <p class="sub">Nove frentes de trabalho. Toque numa linha para ver os exemplos previstos e como a personalização funciona nela.</p>
       <div class="nicho-grid">
         <a class="nicho cat-card reveal" href="casa-e-organizacao.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/casa-e-organizacao-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de organizadores de gaveta modulares pretos com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/casa-e-organizacao-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Porta-chaves de parede preto com detalhes verde neon e chaves penduradas">
+            <img class="foto-menor" src="assets/catalogo/casa-e-organizacao-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Caixa organizadora de cabos preta e verde neon com cabo enrolado ao lado">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Casa e organização</h3>
           <p>Organizadores, suportes e peças úteis para deixar cada canto no lugar.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="gamer-e-tecnologia.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/gamer-e-tecnologia-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de controle de videogame preto em suporte de exibição preto e verde neon">
+            <img class="foto-menor" src="assets/catalogo/gamer-e-tecnologia-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Headset gamer preto em suporte de fone preto e verde neon">
+            <img class="foto-menor" src="assets/catalogo/gamer-e-tecnologia-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Celular em suporte de mesa triangular preto e verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.5-2 4.5-4.3 4.5-1.5 0-2.6-.8-3.4-2H9.7c-.8 1.2-1.9 2-3.4 2C4 17.5 2 15.5 2 13a5 5 0 0 1 5-5Z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="14" r=".6" fill="currentColor"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Gamer e tecnologia</h3>
           <p>Suportes e acessórios para o seu setup ter a sua cara.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="presentes-personalizados.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/presentes-personalizados-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de caixa de presente em formato de coração, preta com detalhe verde neon">
+            <img class="foto-menor" src="assets/catalogo/presentes-personalizados-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Luminária de foto emoldurada acesa, com moldura preta e verde neon">
+            <img class="foto-menor" src="assets/catalogo/presentes-personalizados-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Chaveiros impressos em 3D em formato de estrela, osso e diamante, pretos e verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M12 10v10M4 14h16"/><path d="M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Presentes personalizados</h3>
           <p>Peças com nome, data e significado para quem você quer surpreender.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="linha-automotiva.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/linha-automotiva-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de suporte de celular para carro preto com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/linha-automotiva-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Organizador de console de carro preto com porta-copos e detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/linha-automotiva-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Capa de chave de carro preta e verde neon ao lado da chave">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 5.5 9.5A2 2 0 0 1 7.5 8h9a2 2 0 0 1 2 1.5L20 16"/><path d="M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/><path d="M9.3 19h5.4"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Linha automotiva</h3>
           <p>Detalhes e acessórios sob medida para o seu carro.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="mundo-pet.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/mundo-pet-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de plaquinhas de identificação pet em formato de osso, pretas e verde neon">
+            <img class="foto-menor" src="assets/catalogo/mundo-pet-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Suporte elevado para comedouros pet preto com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/mundo-pet-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Brinquedo interativo pet em formato de labirinto, preto e verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="5.5" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c3.2 0 6 2.6 6 5.4 0 2-1.6 3.6-3.7 3.6-1 0-1.5-.4-2.3-.4s-1.3.4-2.3.4C7.6 20 6 18.4 6 16.4 6 13.6 8.8 11 12 11Z"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Mundo pet</h3>
           <p>Plaquinhas e peças para o membro mais importante da casa.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="escritorio-e-trabalho.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/escritorio-e-trabalho-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de organizador de mesa preto e verde neon com canetas e tesoura">
+            <img class="foto-menor" src="assets/catalogo/escritorio-e-trabalho-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Suporte elevador de notebook preto com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/escritorio-e-trabalho-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Porta-cartões de visita e suporte de celular pretos com detalhes verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Escritório e trabalho</h3>
           <p>Organizadores e suportes para a mesa de trabalho ficar em ordem.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="decoracao-e-ambientes.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/decoracao-e-ambientes-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de vaso geométrico preto e verde neon com planta">
+            <img class="foto-menor" src="assets/catalogo/decoracao-e-ambientes-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Luminária de mesa com cúpula vazada acesa em verde neon">
+            <img class="foto-menor" src="assets/catalogo/decoracao-e-ambientes-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Vasos de parede hexagonais pretos e verde neon com suculentas">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1.5 5c.8 2.6.5 5.4-.8 7.8L14 21h-4l-1.7-5.2C7 13.4 6.7 10.6 7.5 8L9 3Z"/><path d="M8.5 12h7"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Decoração e ambientes</h3>
           <p>Formas e peças que mudam o ambiente.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="miniaturas-e-colecionaveis.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/miniaturas-e-colecionaveis-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de miniatura de dragão em grafite com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/miniaturas-e-colecionaveis-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Miniatura de cavaleiro medieval em grafite com detalhes verde neon">
+            <img class="foto-menor" src="assets/catalogo/miniaturas-e-colecionaveis-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Miniatura de castelo preto com janelas acesas em verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Miniaturas e colecionáveis</h3>
           <p>Pequenas no tamanho, grandes no detalhe.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="nicho cat-card reveal" href="sua-ideia-em-3d.html">
+          <span class="cat-fotos">
+            <img class="foto-principal" src="assets/catalogo/sua-ideia-em-3d-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de engrenagens impressas em 3D pretas e verde neon">
+            <img class="foto-menor" src="assets/catalogo/sua-ideia-em-3d-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Peça mecânica sob medida preta sendo medida com paquímetro">
+            <img class="foto-menor" src="assets/catalogo/sua-ideia-em-3d-3.webp" width="480" height="360" loading="lazy" decoding="async" alt="Luminária decorativa em formato de lâmpada acesa em verde neon">
+            <span class="foto-selo">Foto ilustrativa</span>
+          </span>
           <span class="cat-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg></span><span class="cat-status">Em preparação</span></span>
           <h3>Sua ideia em 3D</h3>
           <p>Não achou o que procurava? A gente cria do zero.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
+      <p class="cat-fotos-nota">Fotos ilustrativas dos tipos de peça previstos em cada linha — ainda não são trabalhos da MATAC.3D.</p>
     </div>
 
     <div class="niche-block">
@@ -846,6 +922,9 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   if(window.location.pathname.indexOf("/spaces/") === -1) return;
   document.querySelectorAll('a[href="admin.html"]').forEach(function(a){
     a.setAttribute("href", "../admin.html");
+  });
+  document.querySelectorAll('img[src^="assets/catalogo/"]').forEach(function(img){
+    img.setAttribute("src", "../catalogo/" + img.getAttribute("src").slice("assets/catalogo/".length));
   });
   document.querySelectorAll('a[href^="index.html#"]').forEach(function(a){
     a.setAttribute("href", "../../" + a.getAttribute("href").slice("index.html".length));
