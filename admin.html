@@ -2922,7 +2922,7 @@ create policy "popup publico" on public.matac_config
      janela do jeito que estiver salva; sem nada salvo, vale o padrao. */
   var POP_PADRAO = {
     ligado: true, titulo: "", mensagem: "",
-    aviso: (function(){var d=new Date();return (d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>20270101 ? "" : "Fechado nos feriados \u00b7 25/12 e 01/01";})(),
+    aviso: (function(){var d=new Date();return (d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>20270101 ? "" : "Fechado no feriado \u00b7 01/01";})(),
     botaoTexto: "Seguir @matac.3d",
     botaoUrl: "https://www.instagram.com/matac.3d/",
     imagem: "", inicio: "", fim: ""
