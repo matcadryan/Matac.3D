@@ -379,6 +379,37 @@ footer{border-top:1px solid var(--line);background:var(--bg2);position:relative;
 .footer-links a:hover{color:var(--lime);background:var(--green-soft)}
 @media(max-width:640px){.footer-links{margin-left:0}}
 
+/* ---------- busca no catalogo ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cat-busca{margin:0 0 22px}
+.cat-busca-campo{position:relative;max-width:560px}
+.cat-busca-campo svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--lime);pointer-events:none}
+.cat-busca input{
+  width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--text);font-family:var(--font-b);font-size:16.5px;
+  padding:13px 104px 13px 48px;outline:none;-webkit-appearance:none;appearance:none;
+}
+.cat-busca input::placeholder{color:var(--muted2)}
+.cat-busca input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.cat-busca input::-webkit-search-cancel-button{display:none}
+.cat-busca-limpar{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  min-height:40px;padding:8px 14px;border-radius:10px;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);color:var(--muted);
+  font-family:var(--font-b);font-weight:700;font-size:14.5px;
+}
+.cat-busca-limpar:hover{color:var(--text);border-color:var(--green);background:var(--green-soft)}
+.cat-busca-limpar[hidden]{display:none}
+.cat-busca-status{color:var(--muted2);font-size:14.5px;margin-top:10px;min-height:1.4em}
+.cat-vazio{
+  border:1px dashed var(--line2);border-radius:var(--radius);background:var(--panel);
+  padding:30px 24px;text-align:center;margin-top:4px;
+}
+.cat-vazio[hidden]{display:none}
+.cat-vazio p{color:var(--muted);max-width:48ch;margin:0 auto 18px}
+.cat-vazio p strong{color:var(--text)}
+.cat-card[hidden]{display:none!important}
+
 /* ---------- whatsapp flutuante ---------- */
 .wa-float{
   position:fixed;right:18px;z-index:45;width:58px;height:58px;border-radius:50%;
@@ -640,8 +671,17 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
       <div class="sec-tag">Linhas do catálogo</div>
       <h2>Por onde começar</h2>
       <p class="sub">Nove frentes de trabalho. Toque numa linha para ver os exemplos previstos e como a personalização funciona nela.</p>
+      <form class="cat-busca" id="catBusca" role="search">
+        <div class="cat-busca-campo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <label class="sr-only" for="catBuscaInput">Buscar no catálogo</label>
+          <input type="search" id="catBuscaInput" name="busca" placeholder="Buscar: pet, chaveiro, gamer…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="cat-busca-limpar" id="catBuscaLimpar" hidden>Limpar</button>
+        </div>
+        <p class="cat-busca-status" id="catBuscaStatus" aria-live="polite"></p>
+      </form>
       <div class="nicho-grid">
-        <a class="nicho cat-card reveal" href="casa-e-organizacao.html">
+        <a class="nicho cat-card reveal" href="casa-e-organizacao.html" data-busca="organizador de gaveta suporte de controle remoto porta-chaves chaves suporte para celular caixas empilhaveis caixa de cabos casa organizacao">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/casa-e-organizacao-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de organizadores de gaveta modulares pretos com detalhes verde neon">
             <img class="foto-menor" src="assets/catalogo/casa-e-organizacao-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Porta-chaves de parede preto com detalhes verde neon e chaves penduradas">
@@ -653,7 +693,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Organizadores, suportes e peças úteis para deixar cada canto no lugar.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="gamer-e-tecnologia.html">
+        <a class="nicho cat-card reveal" href="gamer-e-tecnologia.html" data-busca="gamer tecnologia suporte de controle videogame headset fone organizador de cabos suporte para celular pecas para setup jogos console">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/gamer-e-tecnologia-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de controle de videogame preto em suporte de exibição preto e verde neon">
             <img class="foto-menor" src="assets/catalogo/gamer-e-tecnologia-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Headset gamer preto em suporte de fone preto e verde neon">
@@ -665,7 +705,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Suportes e acessórios para o seu setup ter a sua cara.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="presentes-personalizados.html">
+        <a class="nicho cat-card reveal" href="presentes-personalizados.html" data-busca="presente personalizado chaveiro com nome placa decorativa lembrancinha de festa topo de bolo quadro em relevo luminaria de foto coracao aniversario">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/presentes-personalizados-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de caixa de presente em formato de coração, preta com detalhe verde neon">
             <img class="foto-menor" src="assets/catalogo/presentes-personalizados-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Luminária de foto emoldurada acesa, com moldura preta e verde neon">
@@ -677,7 +717,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Peças com nome, data e significado para quem você quer surpreender.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="linha-automotiva.html">
+        <a class="nicho cat-card reveal" href="linha-automotiva.html" data-busca="carro automotivo suporte veicular celular organizador de console chaveiro automotivo capa de chave tampas acabamentos pecas de reposicao porta-copos">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/linha-automotiva-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de suporte de celular para carro preto com detalhes verde neon">
             <img class="foto-menor" src="assets/catalogo/linha-automotiva-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Organizador de console de carro preto com porta-copos e detalhes verde neon">
@@ -689,7 +729,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Detalhes e acessórios sob medida para o seu carro.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="mundo-pet.html">
+        <a class="nicho cat-card reveal" href="mundo-pet.html" data-busca="pet cachorro gato plaquinha com nome identificacao comedouro personalizado brinquedo interativo porta-saquinhos suporte de coleira osso">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/mundo-pet-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de plaquinhas de identificação pet em formato de osso, pretas e verde neon">
             <img class="foto-menor" src="assets/catalogo/mundo-pet-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Suporte elevado para comedouros pet preto com detalhes verde neon">
@@ -701,7 +741,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Plaquinhas e peças para o membro mais importante da casa.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="escritorio-e-trabalho.html">
+        <a class="nicho cat-card reveal" href="escritorio-e-trabalho.html" data-busca="escritorio trabalho porta-canetas canetas suporte de notebook organizador de mesa placa de identificacao suporte de cartao de visita celular">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/escritorio-e-trabalho-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de organizador de mesa preto e verde neon com canetas e tesoura">
             <img class="foto-menor" src="assets/catalogo/escritorio-e-trabalho-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Suporte elevador de notebook preto com detalhes verde neon">
@@ -713,7 +753,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Organizadores e suportes para a mesa de trabalho ficar em ordem.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="decoracao-e-ambientes.html">
+        <a class="nicho cat-card reveal" href="decoracao-e-ambientes.html" data-busca="decoracao ambientes vaso geometrico luminaria decorativa escultura de mesa porta-velas letreiro decorativo planta suculenta vasos de parede hexagonais">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/decoracao-e-ambientes-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de vaso geométrico preto e verde neon com planta">
             <img class="foto-menor" src="assets/catalogo/decoracao-e-ambientes-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Luminária de mesa com cúpula vazada acesa em verde neon">
@@ -725,7 +765,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Formas e peças que mudam o ambiente.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="miniaturas-e-colecionaveis.html">
+        <a class="nicho cat-card reveal" href="miniaturas-e-colecionaveis.html" data-busca="miniatura colecionavel personagem pecas de rpg maquete em escala suporte para colecao diorama dragao cavaleiro castelo">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/miniaturas-e-colecionaveis-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de miniatura de dragão em grafite com detalhes verde neon">
             <img class="foto-menor" src="assets/catalogo/miniaturas-e-colecionaveis-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Miniatura de cavaleiro medieval em grafite com detalhes verde neon">
@@ -737,7 +777,7 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Pequenas no tamanho, grandes no detalhe.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="nicho cat-card reveal" href="sua-ideia-em-3d.html">
+        <a class="nicho cat-card reveal" href="sua-ideia-em-3d.html" data-busca="sua ideia prototipo de invencao peca quebrada refeita projeto autoral molde e gabarito engrenagem sob medida personalizado">
           <span class="cat-fotos">
             <img class="foto-principal" src="assets/catalogo/sua-ideia-em-3d-1.webp" width="720" height="480" loading="lazy" decoding="async" alt="Foto ilustrativa de engrenagens impressas em 3D pretas e verde neon">
             <img class="foto-menor" src="assets/catalogo/sua-ideia-em-3d-2.webp" width="480" height="360" loading="lazy" decoding="async" alt="Peça mecânica sob medida preta sendo medida com paquímetro">
@@ -749,6 +789,10 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
           <p>Não achou o que procurava? A gente cria do zero.</p>
           <span class="ver">Ver a linha <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
+      </div>
+      <div class="cat-vazio" id="catVazio" hidden>
+        <p>Nada encontrado para <strong id="catVazioTermo"></strong>. Tente outra palavra — ou conte a sua ideia no WhatsApp, que a gente vê em qual linha ela entra.</p>
+        <button type="button" class="btn btn-ghost" id="catVazioLimpar">Limpar busca</button>
       </div>
       <p class="cat-fotos-nota">Fotos ilustrativas dos tipos de peça previstos em cada linha — ainda não são trabalhos da MATAC.3D.</p>
     </div>
@@ -929,6 +973,57 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   document.querySelectorAll('a[href^="index.html#"]').forEach(function(a){
     a.setAttribute("href", "../../" + a.getAttribute("href").slice("index.html".length));
   });
+})();
+</script>
+
+<script>
+/* Busca no catalogo: filtra os 9 nichos por nome, descricao, exemplos
+   (data-busca) e textos alternativos das fotos. Sem acento na comparacao. */
+(function(){
+  "use strict";
+  var form=document.getElementById("catBusca");
+  var input=document.getElementById("catBuscaInput");
+  var limpar=document.getElementById("catBuscaLimpar");
+  var status=document.getElementById("catBuscaStatus");
+  var vazio=document.getElementById("catVazio");
+  var vazioTermo=document.getElementById("catVazioTermo");
+  var vazioLimpar=document.getElementById("catVazioLimpar");
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".cat-card"));
+  if(!form||!input||!cards.length) return;
+  function normalizar(s){
+    return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  }
+  var textos=cards.map(function(card){
+    var alts=Array.prototype.map.call(card.querySelectorAll("img"),function(img){return img.alt||"";}).join(" ");
+    return normalizar(card.textContent+" "+(card.getAttribute("data-busca")||"")+" "+alts);
+  });
+  function aplicar(){
+    var consulta=input.value.trim();
+    var termos=normalizar(consulta).split(/\s+/).filter(Boolean);
+    var visiveis=0;
+    cards.forEach(function(card,i){
+      var achou=termos.every(function(termo){return textos[i].indexOf(termo)!==-1;});
+      card.hidden=!achou;
+      if(achou) visiveis++;
+    });
+    limpar.hidden=!consulta;
+    vazio.hidden=!(consulta && visiveis===0);
+    if(consulta && visiveis===0) vazioTermo.textContent="\u201C"+consulta+"\u201D";
+    status.textContent=!consulta ? "" :
+      visiveis===0 ? "Nenhuma linha encontrada." :
+      visiveis===1 ? "1 linha encontrada." :
+      visiveis+" linhas encontradas.";
+  }
+  function limparBusca(){
+    input.value="";
+    aplicar();
+    input.focus();
+  }
+  form.addEventListener("submit",function(e){e.preventDefault();});
+  input.addEventListener("input",aplicar);
+  input.addEventListener("keydown",function(e){if(e.key==="Escape"&&input.value)limparBusca();});
+  limpar.addEventListener("click",limparBusca);
+  vazioLimpar.addEventListener("click",limparBusca);
 })();
 </script>
 
