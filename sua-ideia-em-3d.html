@@ -791,5 +791,45 @@ nav.main > a[aria-current="page"]{color:var(--lime);background:var(--green-soft)
   });
 })();
 </script>
+
+<!-- ---------- voltar ao topo (flutuante) ---------- -->
+<button class="topo-float" type="button" aria-label="Voltar ao topo da página" title="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<style>
+.topo-float{
+  position:fixed;right:23px;z-index:45;width:48px;height:48px;border-radius:50%;
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(12,18,13,.92);color:var(--lime,#76ff03);
+  border:1px solid rgba(118,255,3,.45);cursor:pointer;padding:0;
+  display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 1px rgba(0,200,83,.12);
+  opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s,background .15s ease;
+}
+.topo-float.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.topo-float:hover{background:rgba(0,200,83,.18)}
+.topo-float:active{transform:scale(.94)}
+@media(max-width:560px){
+  .topo-float{right:17px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+</style>
+<script>
+(function(){
+  var btn=document.querySelector(".topo-float");
+  if(!btn)return;
+  var ticking=false;
+  function update(){
+    btn.classList.toggle("show",window.scrollY>600);
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+  },{passive:true});
+  update();
+  btn.addEventListener("click",function(){
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
+})();
+</script>
 </body>
 </html>
